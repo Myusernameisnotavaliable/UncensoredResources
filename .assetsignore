@@ -1,0 +1,6 @@
+README.md
+LICENSE
+wrangler.toml
+.gitignore
+.git/**
+.DS_Store
