@@ -1,4 +1,4 @@
-# UncencoredResources — Guide 01
+# UncensoredResources — Guide 01
 
 A single-page, dependency-free setup guide: connect the **Codex** app to an **OmniAI** API key to get **GPT 6.3 Astra** and a thinking-level slider. Works on Mac, Windows and Linux.
 
