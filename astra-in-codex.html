@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GPT 6.3 Astra in Codex — UncensoredResources</title>
+<meta name="description" content="Six steps, about ten minutes: connect the Codex app to an OmniAI API key to get GPT 6.3 Astra and a thinking-level slider. Mac, Windows and Linux.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GPT 6.3 Astra in Codex — UncensoredResources">
+<meta property="og:description" content="Six steps, about ten minutes. Copy, paste, done. No coding needed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2310131a'/%3E%3Crect x='7' y='10.5' width='18' height='4.5' rx='2' fill='%232b41ff'/%3E%3Crect x='7' y='18' width='11' height='4.5' rx='2' fill='%23e7ebf4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="os-mac">
+<a class="skip" href="#steps">Skip to the steps</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html"><span class="mark-sq" aria-hidden="true"></span>UncensoredResources</a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Site">
+        <a class="navlink" href="index.html">Guides</a>
+        <a class="navlink navlink--hide" href="https://github.com/Myusernameisnotavaliable/uncensoredresources">GitHub</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <a class="back" href="index.html">← All guides</a>
+    <p class="eyebrow">Mac · Windows · Linux</p>
+    <h1>Get <span class="redact" style="--d:.35s">GPT 6.3 Astra</span> inside <span class="redact" style="--d:.75s">Codex.</span></h1>
+    <p class="lede">Six steps, about ten minutes. Copy, paste, done. No coding needed.</p>
+    <ul class="meta">
+      <li>6 steps</li>
+      <li>~10 minutes</li>
+      <li>No coding</li>
+      <li>Runs locally</li>
+    </ul>
+    <div class="os" role="group" aria-label="Choose your system"><button class="ostab" type="button" data-os="mac" aria-pressed="true">Mac</button><button class="ostab" type="button" data-os="win" aria-pressed="false">Windows</button><button class="ostab" type="button" data-os="linux" aria-pressed="false">Linux</button></div>
+
+    <div class="card">
+      <h3>What you need</h3>
+      <ul>
+        <li>A computer with the <b>Codex app</b> installed (open it once)</li>
+        <li>An <b>OmniAI</b> account and API key</li>
+      </ul>
+    </div>
+
+    <div class="card card--note">
+      <p class="tag">Heads up</p>
+      <h3>What is OmniAI?</h3>
+      <p>OmniAI (<code>sub.omniai.cc</code>) is a third-party service that hands out API keys. Codex uses that key to talk to the model, instead of your ChatGPT login. It isn’t OpenAI, so your prompts and code pass through its servers. Use it on projects you’re fine sharing that way.</p>
+    </div>
+
+    <div class="card card--note">
+      <p class="tag">Privacy</p>
+      <h3>Runs on your device, collects nothing</h3>
+      <p>This page works entirely in your browser. The username and API key you type into the box below stay in this tab: the page doesn’t send, save or collect them. Every command you copy runs on your own computer, not on this site. Close the tab and the details are gone.</p>
+      <p class="small">The one outside party is OmniAI itself. Once Codex is set up, your prompts go through their service, as explained above.</p>
+    </div>
+
+    <div class="card">
+      <h3>Fill this in first</h3>
+      <p class="small">Your username and key get dropped into every code box below. They stay in this tab and are never saved or sent anywhere.</p>
+      <div class="fill">
+        <div><label for="un">Your computer username <span class="o mac linux">(run <code>whoami</code> in the terminal)</span><span class="o win">(run <code>$env:USERNAME</code> in PowerShell)</span></label><input id="un" placeholder="yourname" autocomplete="off" spellcheck="false"></div>
+        <div><label for="ky">OmniAI API key</label><input id="ky" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false"></div>
+      </div>
+    </div>
+
+    <ul class="toc" aria-label="In this guide">
+      <li><a href="#s1"><b>1</b>Get your key</a></li>
+      <li><a href="#s2"><b>2</b>Back up</a></li>
+      <li><a href="#s3"><b>3</b>Settings</a></li>
+      <li><a href="#s4"><b>4</b>auth.json</a></li>
+      <li><a href="#s5"><b>5</b>Thinking slider</a></li>
+      <li><a href="#s6"><b>6</b>Restart</a></li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="steps">
+
+    <div class="step" id="s1"><div class="rail"><span class="n">1</span></div><div class="body">
+      <h2>Get your key</h2>
+      <p>Log in to your OmniAI dashboard and create an API key (it starts with <code>sk-</code>). Click <b>Use API Key</b>, then pick the <b>Codex CLI</b> tab and your system (<b>macOS / Linux</b> or <b>Windows</b>). Paste the key into the box above.</p>
+    </div></div>
+
+    <div class="step" id="s2"><div class="rail"><span class="n">2</span></div><div class="body">
+      <h2>Open Terminal and back up</h2>
+      <p class="o mac">Press <b>Cmd + Space</b>, type <b>Terminal</b>, press <b>Enter</b>. Paste this and press Enter. (“No such file” just means you had nothing to back up.)</p>
+      <p class="o linux">Open a terminal (usually <b>Ctrl + Alt + T</b>). Paste this with <b>Ctrl + Shift + V</b> and press Enter. (“No such file” just means you had nothing to back up.)</p>
+      <p class="o win">Press the <b>Windows key</b>, type <b>PowerShell</b>, press <b>Enter</b>. Paste this and press Enter. It backs up what you have and creates what’s missing.</p>
+      <div class="blk o mac linux"><pre>mkdir -p ~/.codex &amp;&amp; touch ~/.codex/config.toml ~/.codex/auth.json &amp;&amp; cp ~/.codex/config.toml ~/.codex/config.toml.bak &amp;&amp; cp ~/.codex/auth.json ~/.codex/auth.json.bak</pre><button class="cp" type="button">Copy</button></div>
+      <div class="blk o win"><pre>mkdir -Force $HOME\.codex | Out-Null; foreach($f in 'config.toml','auth.json'){ $p="$HOME\.codex\$f"; if(Test-Path $p){Copy-Item $p "$p.bak"} else {New-Item $p -ItemType File | Out-Null} }</pre><button class="cp" type="button">Copy</button></div>
+    </div></div>
+
+    <div class="step" id="s3"><div class="rail"><span class="n">3</span></div><div class="body">
+      <h2>Paste the settings</h2>
+      <p>Run this to open the file:</p>
+      <div class="blk o mac"><pre>open -e ~/.codex/config.toml</pre><button class="cp" type="button">Copy</button></div>
+      <div class="blk o win"><pre>notepad $HOME\.codex\config.toml</pre><button class="cp" type="button">Copy</button></div>
+      <div class="blk o linux"><pre>nano ~/.codex/config.toml</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small o linux">In nano: paste with Ctrl + Shift + V, save with Ctrl + O then Enter, and exit with Ctrl + X. Any text editor works if you prefer one.</p>
+      <p>Paste the block below at the <b>very top</b>, above anything already there, then save (<b><span class="mod">Cmd</span> + S</b>). If the file already has lines like <code>model =</code> or a <code>[features]</code> section, delete the old copies so each appears once.</p>
+      <div class="blk"><pre>model_catalog_json = "<span class="pfx">/Users/</span><span class="u">YOURNAME</span>/.codex/models.json"
+model_provider = "OpenAI"
+model = "gpt-5.5"
+review_model = "gpt-5.5"
+model_reasoning_effort = "medium"
+disable_response_storage = true
+network_access = "enabled"
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://sub.omniai.cc/v1"
+model_catalog_url = "https://sub.omniai.cc/v1/models"
+wire_api = "responses"
+requires_openai_auth = false
+experimental_bearer_token = "<span class="k">PASTE-YOUR-KEY-HERE</span>"
+http_headers = { "x-openai-actor-authorization" = "local-image-extension" }
+
+[features]
+api_key_model_discovery = true
+goals = true</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small">Keep the quote marks around the key. A missing quote causes “string values must be quoted”.</p>
+    </div></div>
+
+    <div class="step" id="s4"><div class="rail"><span class="n">4</span></div><div class="body">
+      <h2>Fill in auth.json</h2>
+      <p>On OmniAI’s panel, click <b>Copy</b> on the <code>auth.json</code> box. Then open the file, press <b><span class="mod">Cmd</span> + A</b>, <b><span class="mod">Cmd</span> + V</b>, <b><span class="mod">Cmd</span> + S</b> (in nano: Ctrl + Shift + V, then Ctrl + O, Enter, Ctrl + X).</p>
+      <div class="blk o mac"><pre>open -e ~/.codex/auth.json</pre><button class="cp" type="button">Copy</button></div>
+      <div class="blk o win"><pre>notepad $HOME\.codex\auth.json</pre><button class="cp" type="button">Copy</button></div>
+      <div class="blk o linux"><pre>nano ~/.codex/auth.json</pre><button class="cp" type="button">Copy</button></div>
+    </div></div>
+
+    <div class="step" id="s5"><div class="rail"><span class="n">5</span></div><div class="body">
+      <h2>Unlock the thinking slider</h2>
+      <p>Out of the box, OmniAI tells Codex the model has no thinking levels, so the slider stays locked. Fix it in two moves.</p>
+      <p>First, on OmniAI’s panel scroll to <b>Codex model catalog</b>, choose <b>Remote catalog</b>, and click <b>Fetch catalog</b>. That saves <code>codex-models.json</code> to your Downloads folder. Then run:</p>
+      <div class="blk o mac linux"><pre>python3 -c "import json,os;d=json.load(open(os.path.expanduser('~/Downloads/codex-models.json')));m=d['models'][0];m['default_reasoning_level']='medium';m['supported_reasoning_levels']=[{'effort':e,'description':e} for e in ['low','medium','high','xhigh','max','ultra','persistent']];json.dump(d,open(os.path.expanduser('~/.codex/models.json'),'w'),indent=2)"</pre><button class="cp" type="button">Copy</button></div>
+      <div class="blk o win"><pre>python -c "import json,os;d=json.load(open(os.path.expanduser('~/Downloads/codex-models.json')));m=d['models'][0];m['default_reasoning_level']='medium';m['supported_reasoning_levels']=[{'effort':e,'description':e} for e in ['low','medium','high','xhigh','max','ultra','persistent']];json.dump(d,open(os.path.expanduser('~/.codex/models.json'),'w'),indent=2)"</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small"><span class="o mac">If your Mac offers to install developer tools, say yes and run it again. </span><span class="o win">If Windows says Python isn’t found, install it from python.org (tick “Add to PATH”), reopen PowerShell and run it again. </span><span class="o linux">If python3 is missing, install it with your package manager (for example <code>sudo apt install python3</code>). </span>If the downloaded file has a different name, change it in the command.</p>
+    </div></div>
+
+    <div class="step" id="s6"><div class="rail"><span class="n">6</span></div><div class="body">
+      <h2>Restart and test</h2>
+      <p>Fully quit Codex (<span class="o mac"><b>Cmd + Q</b></span><span class="o win linux">close the window and check it isn’t still running in the tray</span>), reopen it, and start a <b>new task</b>. Click the model button at the bottom right: you’ll see <b>6.3 Astra</b> and a slider. Type “hi”. A normal reply means it works.</p>
+      <div class="lv"><span>Low</span><span>Medium</span><span>High</span><span>Extra High</span><span>Max</span><span>Ultra</span><span>Persistent</span></div>
+      <p class="small">Start on Medium. Higher is slower and may cost more of your balance. If a level errors, step down one.</p>
+    </div></div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sect">If it breaks</h2>
+    <ul class="plain">
+      <li><b>“Configuration could not be loaded”:</b> open <code>config.toml</code>, go to the line number it shows, fix it (usually a missing quote), save, click <b>Retry</b>.</li>
+      <li><b>Codex won’t start:</b> delete the <code>model_catalog_json</code> line, save, <b>Retry</b>.</li>
+      <li><b>Slider still locked:</b> check <code>~/.codex/models.json</code> exists and your username is right in step 3.</li>
+      <li><b>Want your old login back:</b> run the command below, then restart Codex.</li>
+    </ul>
+    <div class="blk o mac linux"><pre>cp ~/.codex/config.toml.bak ~/.codex/config.toml &amp;&amp; cp ~/.codex/auth.json.bak ~/.codex/auth.json</pre><button class="cp" type="button">Copy</button></div>
+    <div class="blk o win"><pre>Copy-Item $HOME\.codex\config.toml.bak $HOME\.codex\config.toml -Force; Copy-Item $HOME\.codex\auth.json.bak $HOME\.codex\auth.json -Force</pre><button class="cp" type="button">Copy</button></div>
+
+    <h2 class="sect">Good to know</h2>
+    <ul class="plain">
+      <li><b>Guard your key.</b> Anyone with it can spend your balance. Never share it in a screenshot or screen recording. If it leaks, make a new one.</li>
+      <li><b>“6.3 Astra” is the service’s label.</b> You can’t easily verify what runs behind it, so judge it by results. Codex saying “powered by GPT-5” is normal and proves nothing.</li>
+      <li><b>Tested on Mac.</b> The Windows and Linux commands follow the same steps but haven’t been tried on those systems yet. If one fails, read the error and ask for help.</li>
+      <li><b>Permissions.</b> The bottom-left box in Codex either asks before acting on your Mac or approves for you. Pick what you’re comfortable with.</li>
+    </ul>
+
+    <div class="nextguide">
+      <span class="ng-label">Next</span>
+      <a href="free-milk.html">Guide 02 — FreeMilk, the agent on your Mac →</a>
+    </div>
+
+    <footer>
+      <span>UncensoredResources, Guide 01. Steps can change if Codex or OmniAI updates.</span>
+      <span>Open source · MIT</span>
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

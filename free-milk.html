@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreeMilk: an AI coding agent on your Mac — UncensoredResources</title>
+<meta name="description" content="What FreeMilk is for, how it works, and where to download it. A Mac app that puts a long-running AI coding agent inside your own project folder.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FreeMilk: an AI coding agent on your Mac">
+<meta property="og:description" content="What it's for, how it works, where to download it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2310131a'/%3E%3Crect x='7' y='10.5' width='18' height='4.5' rx='2' fill='%232b41ff'/%3E%3Crect x='7' y='18' width='11' height='4.5' rx='2' fill='%23e7ebf4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html"><span class="mark-sq" aria-hidden="true"></span>UncensoredResources</a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Site">
+        <a class="navlink" href="index.html">Guides</a>
+        <a class="navlink navlink--hide" href="https://github.com/Myusernameisnotavaliable/uncensoredresources">GitHub</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <a class="back" href="index.html">← All guides</a>
+    <p class="eyebrow">Guide 02 · Mac</p>
+    <h1>FreeMilk, the <span class="redact" style="--d:.35s">AI agent</span> that lives on your Mac.</h1>
+    <p class="lede">Not another chat window. FreeMilk puts an agent inside a folder on your computer and lets it do the work: read the code, write the change, run it, show you the result.</p>
+    <ul class="meta">
+      <li>5 min read</li>
+      <li>macOS 26+</li>
+      <li>Free download</li>
+      <li>No cloud IDE</li>
+    </ul>
+
+    <div class="panel">
+      <div class="panel-left">
+        <img class="appicon" src="assets/freemilk-icon.png" alt="The FreeMilk app icon: a milk bottle on a dark tile" width="74" height="74">
+        <p class="pname">FreeMilk</p>
+        <p class="psub">AI coding agent · v2.5.0 · free</p>
+        <a class="btn" href="https://freemilk.app">Download for Mac <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <svg class="cow" viewBox="0 0 300 232" aria-hidden="true">
+          <defs>
+            <clipPath id="cowBody"><ellipse cx="182" cy="118" rx="76" ry="49"/></clipPath>
+          </defs>
+
+          <!-- grassy base -->
+          <ellipse cx="160" cy="206" rx="112" ry="15" fill="#8cbf74" opacity=".85"/>
+          <ellipse cx="160" cy="202" rx="104" ry="12" fill="#a9d489"/>
+
+          <!-- tail -->
+          <path d="M250 96c18 10 26 32 20 54" fill="none" stroke="#f6f3ec" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="271" cy="156" rx="7" ry="10" fill="#22212a"/>
+
+          <!-- legs -->
+          <g fill="#f6f3ec">
+            <rect x="196" y="146" width="21" height="56" rx="10"/>
+            <rect x="224" y="150" width="21" height="52" rx="10"/>
+            <rect x="128" y="150" width="21" height="52" rx="10"/>
+            <rect x="156" y="146" width="21" height="56" rx="10"/>
+          </g>
+          <g fill="#22212a">
+            <rect x="196" y="188" width="21" height="15" rx="7"/>
+            <rect x="224" y="188" width="21" height="15" rx="7"/>
+            <rect x="128" y="188" width="21" height="15" rx="7"/>
+            <rect x="156" y="188" width="21" height="15" rx="7"/>
+          </g>
+
+          <!-- neck / body -->
+          <ellipse cx="140" cy="120" rx="42" ry="40" fill="#f6f3ec"/>
+          <ellipse cx="182" cy="118" rx="76" ry="49" fill="#f6f3ec"/>
+          <g clip-path="url(#cowBody)">
+            <path d="M186 70c34 0 56 14 62 36 6 20-6 36-26 36-16 0-22-10-26-22-4-12-8-20-18-24-10-4-16-12-10-18 5-5 10-8 18-8Z" fill="#22212a"/>
+            <path d="M120 150c14-4 28 2 30 16 2 12-8 22-22 22h-22c-10 0-16-8-14-18 2-10 14-18 28-20Z" fill="#22212a"/>
+          </g>
+
+          <!-- ears -->
+          <path d="M62 74c-14-8-26-2-28 10-2 12 10 20 22 16 8-2 12-12 6-26Z" fill="#f6f3ec"/>
+          <path d="M136 70c14-8 26-3 28 9 2 12-10 21-23 17-8-2-11-12-5-26Z" fill="#f6f3ec"/>
+
+          <!-- horns -->
+          <path d="M84 60c-2-10 4-16 12-16s13 7 11 16Z" fill="#c9c4bb"/>
+          <path d="M112 56c0-10 7-15 15-14s12 8 9 17Z" fill="#c9c4bb"/>
+
+          <!-- head -->
+          <ellipse cx="98" cy="102" rx="48" ry="44" fill="#f6f3ec"/>
+          <path d="M98 61c25 0 43 15 45 36-6 6-16 9-26 6-12-4-20-2-28 4-10 6-22 3-27-6-4-8-3-18 2-26 6-9 18-14 34-14Z" fill="#22212a" opacity=".92"/>
+
+          <!-- muzzle -->
+          <ellipse cx="60" cy="122" rx="27" ry="19" fill="#e39aa2"/>
+          <ellipse cx="52" cy="124" rx="4" ry="5.5" fill="#a96974"/>
+          <ellipse cx="70" cy="124" rx="4" ry="5.5" fill="#a96974"/>
+
+          <!-- eyes -->
+          <ellipse cx="80" cy="98" rx="13" ry="15" fill="#ffffff"/>
+          <ellipse cx="112" cy="94" rx="13" ry="15" fill="#ffffff"/>
+          <ellipse cx="82" cy="101" rx="6.5" ry="7.5" fill="#191820"/>
+          <ellipse cx="114" cy="97" rx="6.5" ry="7.5" fill="#191820"/>
+          <circle cx="84.5" cy="98" r="2.2" fill="#ffffff"/>
+          <circle cx="116.5" cy="94" r="2.2" fill="#ffffff"/>
+
+          <!-- tufts of grass -->
+          <path d="M96 205c2-8 6-12 8-14M104 205c0-7-2-12-4-15M112 205c2-7 6-10 9-11" fill="none" stroke="#7cb063" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M214 206c1-7 4-11 6-13M221 206c0-6-2-10-4-13" fill="none" stroke="#7cb063" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sect">What it’s for</h2>
+    <p>FreeMilk is a Mac app for getting software made by describing it. You open a project, say what you want, and an agent works inside that folder: it reads the files that matter, writes the change, runs the command, checks the result, and shows you what it did. When it needs you — a decision, a login, a payment — it stops and asks instead of guessing.</p>
+    <p>It’s aimed at the jobs that are annoying to start and tedious to finish:</p>
+    <ul class="plain">
+      <li><b>Starting something from an idea.</b> A site, a small app, a tool you need once. It scaffolds the project and gets you something running.</li>
+      <li><b>Bugs you can’t pin down.</b> “The button does nothing” is a fair thing to type. It reproduces, traces, fixes, and tells you what was wrong.</li>
+      <li><b>Changes across many files.</b> Renames, refactors, a new field threaded through the whole app — the kind of work that’s boring rather than hard.</li>
+      <li><b>Long jobs while you do something else.</b> Threads keep running; you come back to a diff and a summary rather than a half-finished thought.</li>
+    </ul>
+
+    <h2 class="sect">How it works</h2>
+    <p>The shape of it is deliberately small: a project is just a folder, and the agent works there.</p>
+    <ol class="flow">
+      <li><b>Point it at a folder.</b><span>Add a project — an existing repo or an empty folder. Nothing is uploaded to a cloud editor; the files stay where they are, on your disk.</span></li>
+      <li><b>Describe the job, in plain words.</b><span>Each conversation is a thread. You can ask for a plan first and read it before a single file changes.</span></li>
+      <li><b>It works, and shows its work.</b><span>Edits appear as diffs. Commands run in a sandbox that can only write inside your project and a scratch folder; anything outside waits for your permission. When a result can be seen — a web preview, a game, an iOS simulator — it gets shown, not described.</span></li>
+      <li><b>Ship it.</b><span>Web projects and games publish to a live preview link. iOS apps build and run in a simulator. Anything you made along the way — reports, screenshots, files — collects in one place you can open later.</span></li>
+    </ol>
+
+    <div class="grid">
+      <div class="mini"><h4>Reads and edits your project</h4><p>Not a paste-the-code chat. It works on the real files, in place.</p></div>
+      <div class="mini"><h4>Runs commands</h4><p>A real shell, confined to the project. Builds, tests, git, scripts.</p></div>
+      <div class="mini"><h4>Uses the browser</h4><p>Opens pages, clicks through a flow, checks its own work against what’s on screen.</p></div>
+      <div class="mini"><h4>Connects to your services</h4><p>GitHub, your model providers, and integrations you add — calendars, notes, the web.</p></div>
+    </div>
+
+    <h2 class="sect">Where to download</h2>
+    <div class="card">
+      <h3>FreeMilk for macOS</h3>
+      <p>Download it from <a href="https://freemilk.app">freemilk.app</a>, move the app to Applications, and open it. You’ll need macOS 26 (Tahoe) or later.</p>
+      <p class="small">The app itself is a free download. What it talks to is your call: bring the model provider or API key you already pay for — Guide 01 is the cheapest route to a strong model — and the app runs the agent on top of it.</p>
+    </div>
+
+    <h2 class="sect">Good to know</h2>
+    <ul class="plain">
+      <li><b>It needs a model.</b> FreeMilk is the hands, not the brain. Until you connect a provider, it has nothing to think with.</li>
+      <li><b>Permissions are the point.</b> Commands can’t wander your disk. If you ever feel it’s asking too often, that’s the feature working.</li>
+      <li><b>Free download ≠ unlimited tokens.</b> If you connect a paid API key, usage goes on that bill, not this one.</li>
+      <li><b>This site was built with it.</b> Both guides were written, styled and published from inside FreeMilk — which is the most honest review we can give.</li>
+    </ul>
+
+    <div class="nextguide">
+      <span class="ng-label">Also read</span>
+      <a href="astra-in-codex.html">Guide 01 — GPT 6.3 Astra in Codex →</a>
+    </div>
+
+    <footer>
+      <span>UncensoredResources, Guide 02. Details reflect FreeMilk 2.5.0 on macOS 26.</span>
+      <span>Open source · MIT</span>
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

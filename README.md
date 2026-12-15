@@ -1,16 +1,36 @@
-# UncensoredResources — Guide 01
+# UncensoredResources
 
-A single-page, dependency-free setup guide: connect the **Codex** app to an **OmniAI** API key to get **GPT 6.3 Astra** and a thinking-level slider. Works on Mac, Windows and Linux.
+Short, honest guides to free tools that are worth your time. Static HTML, CSS and JavaScript — no build step, no framework, no tracking, no cookies.
 
-Everything lives in `index.html` — markup, styles and script. No build step, no framework, no tracking, no cookies.
+## The guides
 
-## What the page does
+| Guide | Page | What it covers |
+| --- | --- | --- |
+| 01 | `astra-in-codex.html` | Connect the **Codex** app to an **OmniAI** API key to get **GPT 6.3 Astra** and a thinking-level slider. Mac, Windows, Linux. |
+| 02 | `free-milk.html` | **FreeMilk** — what an AI coding agent on your Mac is for, how it works, where to download it. |
 
-- **OS switcher** (Mac / Windows / Linux) shows only the commands for your system, and rewrites `Cmd` → `Ctrl` and the home-folder path.
-- **Fill-in box** for your username and API key; both are injected into every code block live. Nothing leaves the tab — no network calls, no storage of those values.
+## Structure
+
+```
+index.html          home: hero + one card per guide
+astra-in-codex.html guide 01
+free-milk.html      guide 02
+styles.css          all styling, shared by every page
+app.js              shared behaviour, loaded by every page
+assets/             images (the real FreeMilk app icon)
+```
+
+`index.html` is the only entry point visitors need; the other pages are linked from the cards.
+
+## What the site does
+
+- **OS switcher** (guide 01): Mac / Windows / Linux shows only the commands for your system, and rewrites `Cmd` → `Ctrl` and the home-folder path.
+- **Fill-in box** for username and API key, injected into every code block live. Nothing leaves the tab — no network calls, no storage of those values.
 - **Copy buttons** on every command.
-- **Redaction bars** on the headline, lifted on load.
+- **Redaction bars** on the headlines, lifted on load.
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`).
+- **Flat-vector cow** on the FreeMilk page, drawn inline as SVG, alongside the real app icon.
+
 
 ## Run it locally
 
@@ -45,10 +65,17 @@ That reads `wrangler.toml` (project `uncensoredresources`, output `.`), so no fl
 
 ## Editing
 
-- All copy is in `index.html`; the design tokens are the CSS custom properties at the top of the `<style>` block (`--bg`, `--ink`, `--acc`, …). Change those and the whole page follows, in both themes.
+- All copy lives in the HTML. Design tokens are the CSS custom properties at the top of `styles.css` (`--bg`, `--ink`, `--acc`, …). Change those and the whole site follows, in both themes.
 - Commands for a single system are wrapped in `class="o mac"`, `o win` or `o linux`; anything unwrapped shows on all three.
 - Dynamic bits inside a code block: `<span class="pfx">` (home path), `<span class="u">` (username), `<span class="k">` (key), `<span class="mod">` (Cmd/Ctrl).
 
+## Adding a guide
+
+1. Create the page (copy `free-milk.html` as a starting point) and change its title, description and content.
+2. Add a card for it in `index.html` inside `.guides`.
+3. Add cross-links in the `.nextguide` blocks so guides chain to each other.
+4. Check it at phone width — long lines in `<pre>` are scrollable, but paragraphs must not overflow.
+
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The FreeMilk app icon belongs to its authors and is used here to illustrate Guide 02.
