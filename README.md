@@ -41,7 +41,7 @@ Pick one route.
 npx wrangler pages deploy
 ```
 
-That reads `wrangler.toml` (project `uncencoredresources`, output `.`), so no flags are needed; `.assetsignore` keeps the repo files off the site. First run opens a browser to sign in to Cloudflare. To use a custom domain, add it under the project's **Custom domains** tab.
+That reads `wrangler.toml` (project `uncensoredresources`, output `.`), so no flags are needed; `.assetsignore` keeps the repo files off the site. First run opens a browser to sign in to Cloudflare. To use a custom domain, add it under the project's **Custom domains** tab.
 
 ## Editing
 
