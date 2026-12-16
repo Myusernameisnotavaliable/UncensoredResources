@@ -18,7 +18,7 @@ free-milk.html      guide 02
 styles.css          all styling, shared by every page
 app.js              shared behaviour, loaded by every page
 assets/             the real FreeMilk app icon
-assets/models/      provider marks (OpenAI, Anthropic, DeepSeek, Moonshot, Meta, Z.ai, Xiaomi)
+assets/models/      provider marks (Z.ai, DeepSeek, OpenAI, Anthropic, Moonshot)
 ```
 
 `index.html` is the only entry point visitors need; the other pages are linked from the cards.
@@ -31,7 +31,7 @@ assets/models/      provider marks (OpenAI, Anthropic, DeepSeek, Moonshot, Meta,
 - **Redaction bars** on the headlines, lifted on load.
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`).
 - **Flat-vector cow** on the FreeMilk page, drawn inline as SVG, alongside the real app icon.
-- **Model list** on Guide 02: each provider's logo beside the models it offers. Marks come from the open-source LobeHub icon set; mono ones invert in dark mode.
+- **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.
 
 
 ## Run it locally

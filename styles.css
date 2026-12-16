@@ -255,14 +255,18 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 /* ---------- model list ---------- */
 .models{display:flex;flex-direction:column;gap:10px;margin:20px 0 14px}
 .mrow{display:flex;align-items:center;gap:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);color:var(--ink)}
-.mlogo{width:24px;height:24px;flex:0 0 auto;opacity:.92}
+/* the mark is a CSS mask tinted by the current text colour, so it follows the theme
+   without depending on how a browser resolves currentColor inside an <img> */
+.mlogo{width:22px;height:22px;flex:0 0 auto;background:currentColor;opacity:.9;
+  -webkit-mask-image:var(--m);mask-image:var(--m);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:contain;mask-size:contain}
 .mtext{display:flex;flex-direction:column;gap:2px;min-width:0}
 .mname{font-weight:700;font-size:16px;letter-spacing:-.015em}
 .mdetail{font-size:13.5px;color:var(--ink2);line-height:1.45}
 @media(max-width:520px){.mrow{padding:13px 14px;gap:12px}}
-.mlogo--mono{filter:none}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .mlogo--mono{filter:invert(1)}
-}
-:root[data-theme="dark"] .mlogo--mono{filter:invert(1)}
-:root[data-theme="light"] .mlogo--mono{filter:none}
+
+/* model tag pill + group heading */
+.mtag{display:inline-block;font:500 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:3px 5px;vertical-align:2px;margin-left:3px}
+.mgroup{margin:12px 0 2px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding-left:2px}
