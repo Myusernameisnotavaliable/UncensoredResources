@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runcomputer: 78 models behind one key — UncensoredResources</title>
+<meta name="description" content="What Runcomputer is, how its API works, what it costs, and which of its models are genuinely free. Prices and model names taken from its live catalog.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Runcomputer: 78 models behind one key">
+<meta property="og:description" content="One endpoint, 78 models, one key. What it is, how to use it, and what the free tier really is.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Crect x='29' y='8' width='13' height='48' fill='%23f3f2ed' transform='rotate(28 32 32)'/%3E%3Crect x='13' y='27' width='38' height='10' fill='%232b41ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html"><span class="mark-sq" aria-hidden="true"></span>UncensoredResources</a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Site">
+        <a class="navlink" href="index.html">Guides</a>
+        <a class="navlink navlink--hide" href="https://github.com/Myusernameisnotavaliable/uncensoredresources">GitHub</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <a class="back" href="index.html">← All guides</a>
+    <p class="eyebrow">Guide 03 · API platform</p>
+    <h1>Runcomputer: <span class="redact" style="--d:.35s">78 models</span>, one key.</h1>
+    <p class="lede">An aggregator that sits in front of OpenAI, Anthropic, Google, DeepSeek and the rest, and hands you a single OpenAI-compatible endpoint. Change the model name in your code and you're on a different provider.</p>
+    <ul class="meta">
+      <li>7 min read</li>
+      <li>One endpoint</li>
+      <li>1 free model</li>
+      <li>Android app</li>
+    </ul>
+
+    <div class="panel panel--rc">
+      <div class="panel-left">
+        <img class="appicon" src="assets/runcomputer.svg" alt="The Runcomputer logo: a red tile with three white lines" width="74" height="74">
+        <p class="pname">Runcomputer</p>
+        <p class="psub">78+ models · one endpoint · USD pricing</p>
+        <a class="btn" href="https://runcomputer.id/?lang=en">Get an API key <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="panel-code" aria-hidden="true">
+        <pre>base_url = "https://api.runcomputer.id/v1"
+model    = "deepseek-v4.1-flash-1214-free"
+
+# the free one: $0 in, $0 out
+# switch the name to change provider</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>What it is</h3>
+      <p>Runcomputer (<a href="https://runcomputer.id/?lang=en">runcomputer.id</a>) is a reseller of model access, run out of Jakarta and Tokyo. You create an account, generate one key, and that key talks to every model in its catalog through the same URL. Prices are per million tokens in US dollars, and the list is long: 78 models at the time of writing, including a handful of image and video models.</p>
+      <p class="small">It also has an Android app, and a monthly token plan if you'd rather not count tokens.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sect">Get a key and make a call</h2>
+    <p>Three steps. You don't need to install anything.</p>
+
+    <div class="step"><div class="rail"><span class="n">1</span></div><div class="body">
+      <h2>Create an account</h2>
+      <p>Sign up at <a href="https://runcomputer.id/?lang=en">runcomputer.id</a> with an email and password. Then open the dashboard and create an API key. It works for every model in the catalog, so you only do this once.</p>
+    </div></div>
+
+    <div class="step"><div class="rail"><span class="n">2</span></div><div class="body">
+      <h2>Point your code at their endpoint</h2>
+      <p>Everything speaks the OpenAI format. Use the SDK you already have and change two lines: the base URL and the key.</p>
+      <div class="blk"><pre>from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.runcomputer.id/v1",
+    api_key="rc_live_...",   # your key from the dashboard
+)
+
+resp = client.chat.completions.create(
+    model="deepseek-v4.1-flash-1214-free",   # the free one
+    messages=[{"role": "user", "content": "Hello"}],
+)
+
+print(resp.choices[0].message.content)</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small">Or just curl it: <code>POST https://api.runcomputer.id/v1/chat/completions</code> with an <code>Authorization: Bearer</code> header. Image and video models have their own endpoints — <code>/v1/videos/generations</code> for video, for example.</p>
+    </div></div>
+
+    <div class="step"><div class="rail"><span class="n">3</span></div><div class="body">
+      <h2>Switch models by changing one string</h2>
+      <p>The whole point of an aggregator: the call is identical for every model. Swap <code>model</code> to <code>glm-5.3-flash</code>, <code>gemini-3.5-flash</code>, <code>qwen3.8-flash</code> and you're on a different provider without touching anything else.</p>
+    </div></div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sect">What's actually free</h2>
+    <p>The honest answer is: one model. The catalog's own free filter returns a single entry.</p>
+
+    <div class="card">
+      <h3>DeepSeek V4.1 Flash 1214 Free</h3>
+      <p><code>deepseek-v4.1-flash-1214-free</code> costs $0 for both input and output. It's the same model as the paid <code>DeepSeek V4.1 Flash 1214</code>, which normally costs $0.119 per million input tokens and $0.380 per million output. Expect it to be slower or more limited than the paid version — free tiers exist to get you in the door, not to be a permanent substitute.</p>
+    </div>
+
+    <p>Everything else costs money, though some of it is very cheap. The near-free bracket, per million tokens:</p>
+
+    <table class="tbl">
+      <caption>Cheapest models in the Runcomputer catalog, input / output per million tokens</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vm"><span class="vlogo" style="--m:url(assets/vendors/deepseek-color.svg)" aria-hidden="true"></span>DeepSeek V4.1 Flash 1214 Free</span></td><td>$0</td><td>$0</td></tr>
+        <tr><td><span class="vm"><span class="vlogo" style="--m:url(assets/vendors/deepseek-color.svg)" aria-hidden="true"></span>DeepSeek V4.1 Flash 1017</span></td><td>$0.005</td><td>$0.005</td></tr>
+        <tr><td><span class="vm"><span class="vlogo" style="--m:url(assets/vendors/subq.svg)" aria-hidden="true"></span>SubQ Savant 1.4</span></td><td>$0.005</td><td>$0.005</td></tr>
+        <tr><td><span class="vm"><img class="vimg" src="assets/vendors/upstage.png" alt="" width="20" height="20">Solar Pro 4</span></td><td>$0.005</td><td>$0.005</td></tr>
+        <tr><td><span class="vm"><span class="vlogo" style="--m:url(assets/vendors/openai.svg)" aria-hidden="true"></span>gpt-oss-20b</span></td><td>$0.022</td><td>$0.049</td></tr>
+        <tr><td><span class="vm"><span class="vlogo" style="--m:url(assets/vendors/qwen-color.svg)" aria-hidden="true"></span>Qwen 3.7 Flash</span></td><td>$0.038</td><td>$0.136</td></tr>
+        <tr><td><span class="vm"><span class="vlogo" style="--m:url(assets/vendors/deepseek-color.svg)" aria-hidden="true"></span>DeepSeek V4.1 Flash 1017 Uncensored</span></td><td>$0.358</td><td>$1.427</td></tr>
+      </tbody>
+    </table>
+    <p class="small">At $0.005 a million, a hundred thousand tokens of input costs half a cent. That's the real draw: not that the platform is free, but that you can experiment for pennies.</p>
+
+    <h2 class="sect">The rest of the catalog</h2>
+    <p>The full list is long, so here are the ones you'd actually pick, grouped by maker. Prices below are per million input tokens; the <a href="https://runcomputer.id/?lang=en#harga">live price table</a> is the source of truth.</p>
+
+    <div class="models">
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/openai.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">OpenAI</span><span class="mdetail">GPT-6.1 Sol $0.477 · GPT-6 Luna $0.098 · gpt-6-sol $0.689 · gpt-6.1-terra $0.233 · gpt-oss-120b $0.597 · GPT Image 2.5 Flare (image)</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/anthropic.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Anthropic</span><span class="mdetail">Claude Haiku 5.5 $0.146 · claude-sonnet-5 $0.743 · Claude Sonnet 5.5 $0.890 · Claude Opus 5.5 $1.655 · Claude Fable 5 $4.910</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/deepseek-color.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">DeepSeek</span><span class="mdetail">V4.1 Flash 1017 $0.005 · V4.1 Flash 1214 Free $0 · V4.1 Flash 1214 $0.119 · v4-pro $1.541 · uncensored variants from $0.358</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/google.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Google</span><span class="mdetail">gemini-3.5-flash $1.552 · gemini-3.5-flash-lite $0.217 · gemini-3.6-flash $0.564 · gemma-4-31b-it $0.298 · Gemma 4 26B Uncensored $0.201</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/zai.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Z.ai</span><span class="mdetail">glm-5.3-flash $0.222 · glm-5.3-flash-uncensored $0.098 · glm-5.3-uncensored $0.798 · glm-5.2 / glm-5.4 $1.660</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/qwen-color.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Qwen</span><span class="mdetail">Qwen 3.7 Flash $0.038 · qwen3.8-flash $0.087 · qwen4-35b-a3b-uncensored $0.076 · Qwen 4 Max $2.685</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/kimi.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Moonshot AI</span><span class="mdetail">kimi-k2.6 $1.112 · kimi-k3.1-pro-uncensored $1.779</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/grok.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">xAI</span><span class="mdetail">Grok 4.7 $2.371 · Grok Imagine (image)</span></div></div>
+    </div>
+
+    <p class="small">Names are exactly as they appear in the catalog, including the mixed casing and hyphenation — use them verbatim in the <code>model</code> field. Image models are billed per image, video models per second; neither is priced per token.</p>
+
+    <div class="card card--note">
+      <p class="tag">Read this before you spend</p>
+      <h3>A few things worth knowing</h3>
+      <p>Runcomputer is a third party. Your prompts and code pass through its servers, and its prices are well below what the original providers charge — which is either a good deal or a reason to check what's behind the name. As with any reseller, the model label is a claim, not a guarantee.</p>
+      <p>Some entries in the catalog also aren't the models you'd expect from their names: model families on this list don't all exist at the original providers under those exact names. Test the ones that matter to you before building on them.</p>
+    </div>
+
+    <h2 class="sect">The monthly plan</h2>
+    <p>If per-token pricing isn't your thing, there's a flat <b>$5.40 for 30 days</b>. You pay once from your balance and call <code>runcomputer/plan</code> with the same key and endpoint; it routes each message to a capability tier for you. Quotas are 10M tokens per 5 hours and 20M per week, with a bonus 100M tokens of <code>qwen4-35b-a3b-uncensored</code> per 30 days for coding agents. No auto-renewal.</p>
+
+    <div class="nextguide">
+      <span class="ng-label">Next</span>
+      <a href="gpt-in-codex.html">Guide 01 — GPT 6.1 Sol in Codex →</a>
+    </div>
+
+    <footer>
+      <span>UncensoredResources, Guide 03. Prices read from runcomputer.id's live catalog; they change.</span>
+      <span>Open source · MIT</span>
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

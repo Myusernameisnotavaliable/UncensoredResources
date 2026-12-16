@@ -8,6 +8,7 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 | --- | --- | --- |
 | 01 | `gpt-in-codex.html` | Connect the **Codex** app to an **OmniAI** API key to get **GPT 6.1 Sol** and a thinking-level slider. Mac, Windows, Linux. |
 | 02 | `free-milk.html` | **FreeMilk** — what an AI coding agent on your Mac is for, how it works, where to download it. |
+| 03 | `runcomputer.html` | **Runcomputer** — 78 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
 
 ## Structure
 
@@ -15,11 +16,14 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 index.html          home: hero + one card per guide
 gpt-in-codex.html  guide 01
 free-milk.html      guide 02
+runcomputer.html    guide 03
 styles.css          all styling, shared by every page
 app.js              shared behaviour, loaded by every page
 assets/             the real FreeMilk app icon
 assets/logo.svg     the site mark: a redaction block with a slash through it
 assets/models/      provider marks (Z.ai, DeepSeek, OpenAI, Anthropic, Moonshot)
+assets/vendors/     more provider marks for Guide 03
+assets/runcomputer.svg  Runcomputer's own logo
 ```
 
 `index.html` is the only entry point visitors need; the other pages are linked from the cards.
