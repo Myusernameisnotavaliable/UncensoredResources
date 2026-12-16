@@ -456,3 +456,96 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 .resp{margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:11px}
 .resp-head{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#5f6a7d;margin-bottom:7px}
 .resp pre{margin:0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 13px;font:400 11px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#c6d0e4;overflow-x:auto}
+
+/* ============================================================
+   FreeMilk guide — the app's own look: cream, navy, golden hour
+   ============================================================ */
+body.fm-page{
+  --bg:#fcfaf7; --ink:#222a39; --ink2:#4c5261; --line:#ebe5db; --card:#fffdf9;
+  --acc:#a8402f; --acc-soft:#f7ece4; --mark:#aea597;
+  --fm-peach:#f4c9a6; --fm-barn:#a8402f; --fm-muted:#6c675f; --fm-rule:#e6e1d8;
+  background:#fcfaf7; color:#222a39; color-scheme:light;
+}
+body.fm-page::before{display:none}
+.fm-wrap{width:100%;max-width:1168px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.fm-wrap{padding:0 18px}}
+
+/* hero */
+.fm-hero{position:relative;overflow:hidden;padding:56px 0 0;isolation:isolate}
+.fm-hero::before{content:"";position:absolute;inset:0 0 auto;height:100%;z-index:-2;
+  background:linear-gradient(180deg,#c4c6ef5c,#dccae052 16%,#f0d0cb45 34%,#f8decb38 54%,#fcf1e622 76%,#fcfaf700)}
+.fm-land{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
+.fm-hero-in{position:relative;text-align:center;padding-bottom:8px}
+.fm-back{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6c675f;text-decoration:none;margin-bottom:26px}
+.fm-back:hover{color:#222a39}
+.fm-eyebrow{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border:1px solid #222a391f;border-radius:999px;background:#fffdf9db;box-shadow:0 8px 22px -14px #5c401e73;font-size:14px;font-weight:500;color:#222a39;margin:0 0 18px}
+.fm-eyebrow i{width:7px;height:7px;border-radius:50%;background:#a8402f}
+.fm-hero h1{margin:0;font-size:clamp(2.4rem,1.2rem + 4.4vw,4.6rem);line-height:.98;letter-spacing:-.045em;font-weight:500;color:#222a39;text-wrap:balance}
+.fm-hero h1 em{font-style:normal;color:#a8402f}
+.fm-hero .fm-lede{margin:20px auto 0;max-width:30em;font-size:clamp(1rem,.9rem + .4vw,1.22rem);line-height:1.5;color:#4c5261;text-wrap:pretty}
+.fm-gets{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.fm-get{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 22px;border-radius:999px;font-size:16px;font-weight:550;text-decoration:none;transition:transform .16s ease}
+.fm-get svg{width:17px;height:17px;fill:currentColor}
+.fm-get:hover{transform:scale(1.03)}
+.fm-get--iphone{background:#1b2130;color:#fff;box-shadow:inset 0 1px 0 #ffffff1f,0 10px 20px -10px #10141c8c}
+.fm-get--mac{background:#fffdf8;color:#222a39;border:1px solid #222a3924;box-shadow:0 10px 20px -12px #3c2c1e59}
+.fm-desk{display:block;width:min(1120px,100%);margin:26px auto -6px;height:auto;filter:drop-shadow(0 30px 40px #5c401e1f)}
+
+/* sections */
+.fm-sec{padding:clamp(56px,8vw,104px) 0;border-top:1px solid #e6e1d8}
+.fm-sec--plain{border-top:0}
+.fm-h2{margin:0 0 14px;font-size:clamp(1.9rem,1.2rem + 2.2vw,2.9rem);line-height:1.03;letter-spacing:-.038em;font-weight:500;color:#222a39;text-wrap:balance}
+.fm-lede{margin:0;max-width:34em;font-size:clamp(1rem,.94rem + .3vw,1.14rem);line-height:1.55;color:#4c5261}
+.fm-split{display:grid;gap:44px}
+@media(min-width:900px){.fm-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:64px}}
+
+/* stat row */
+.fm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:560px){.fm-stats{grid-template-columns:1fr}}
+.fm-stat{padding:18px 20px;border:1px solid #ebe5db;border-radius:16px;background:#fffdf9;box-shadow:0 1px #fffc inset,0 18px 40px -30px #3c2c1e47}
+.fm-stat b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1;color:#222a39}
+.fm-stat small{display:block;margin-top:4px;font-size:13.5px;color:#6c675f}
+
+/* model rows */
+.fm-models{display:grid;gap:10px;margin:26px 0 0}
+.fm-model{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid #ebe5db;border-radius:14px;background:#fffdf9;box-shadow:0 1px #fffc inset,0 14px 30px -26px #3c2c1e47}
+.fm-model .mlogo{background:#222a39;opacity:.9}
+.fm-model b{display:block;font-size:16px;letter-spacing:-.015em;color:#222a39;font-weight:600}
+.fm-model span{display:block;font-size:13px;color:#6c675f;margin-top:1px}
+/* the tag is inside <b>, so keep it inline without inheriting the block display */
+.fm-model b .fm-tag{display:inline-block;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#a8402f;border:1px solid #a8402f3d;border-radius:5px;padding:3px 5px;margin-left:6px;vertical-align:2px}
+
+/* gallery */
+.fm-gallery{display:grid;gap:18px;margin-top:30px}
+@media(min-width:820px){.fm-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fm-shot{margin:0;border-radius:16px;overflow:hidden;border:1px solid #ebe5db;background:#fffdf9;box-shadow:0 18px 40px -30px #3c2c1e66}
+.fm-shot img{display:block;width:100%;height:auto;aspect-ratio:1200/779;object-fit:cover}
+.fm-shot figcaption{padding:13px 15px 15px;font-size:13.5px;line-height:1.45;color:#4c5261}
+.fm-shot figcaption b{display:block;color:#222a39;font-weight:600;margin-bottom:2px}
+
+/* integrations */
+.fm-kinds{display:grid;gap:12px;margin-top:26px}
+.fm-kind{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid #ebe5db;border-radius:14px;background:#fffdf9}
+.fm-kind img{width:38px;height:38px;border-radius:9px;flex:0 0 auto}
+.fm-kind b{display:block;font-size:15px;color:#222a39;margin-bottom:2px}
+.fm-kind p{margin:0;font-size:13.5px;line-height:1.5;color:#4c5261}
+
+/* herd band */
+.fm-herd{padding:clamp(48px,7vw,88px) 0;border-top:1px solid #e6e1d8;background:linear-gradient(180deg,#fcfaf7,#f8f1e6)}
+.fm-herd-in{display:grid;gap:26px;align-items:center;text-align:center}
+.fm-herd img{display:block;width:min(750px,100%);margin:0 auto;height:auto;filter:drop-shadow(0 18px 26px #3c2c1e26)}
+.fm-herd p{margin:0 auto;max-width:34em;font-size:15px;line-height:1.6;color:#6c675f}
+
+/* faq */
+.fm-faq{margin-top:26px;border-top:1px solid #e6e1d8}
+.fm-faq details{border-bottom:1px solid #e6e1d8}
+.fm-faq summary{display:grid;grid-template-columns:1.4em minmax(0,1fr);column-gap:.6em;padding:18px 0;cursor:pointer;list-style:none;font-size:16.5px;font-weight:500;letter-spacing:-.01em;color:#222a39}
+.fm-faq summary::-webkit-details-marker{display:none}
+.fm-faq summary::before{content:"+";color:#aea597;transition:color .2s}
+.fm-faq details[open] summary::before{content:"–";color:#a8402f}
+.fm-faq .ans{padding:0 0 20px 2.1em;font-size:15px;line-height:1.6;color:#4c5261}
+.fm-faq .ans p{margin:0 0 .7em}
+.fm-faq .ans p:last-child{margin-bottom:0}
+.fm-faq .ans a{color:#a8402f}
+@media(max-width:560px){.fm-hero{padding-top:34px}.fm-desk{margin-top:18px}}

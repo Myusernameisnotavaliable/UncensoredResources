@@ -7,7 +7,7 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 | Guide | Page | What it covers |
 | --- | --- | --- |
 | 01 | `gpt-in-codex.html` | Connect the **Codex** app to an **OmniAI** API key to get **GPT 6.1 Sol** and a thinking-level slider. Mac, Windows, Linux. |
-| 02 | `free-milk.html` | **FreeMilk** — what an AI coding agent on your Mac is for, how it works, where to download it. |
+| 02 | `free-milk.html` | **FreeMilk** — the free coding agent: what it's for, how the daily allowance works, where to download it. Styled in FreeMilk's own golden-hour meadow look. |
 | 03 | `runcomputer.html` | **Runcomputer** — 78 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
 | 04 | `openbot.html` | **OpenBot** — a team of named AI agents on your computer, driving the plans you already pay for. Free for personal use. |
 
@@ -26,6 +26,7 @@ assets/logo.svg     the site mark: a redaction block with a slash through it
 assets/models/      provider marks (Z.ai, DeepSeek, OpenAI, Anthropic, Moonshot)
 assets/vendors/     more provider marks for Guides 03 and 04
 assets/agents/      agent marks for Guide 04 (Cursor, Cline, OpenCode, Ollama, LM Studio, Mercury)
+assets/freemilk/    FreeMilk's own artwork (desk scene, meadow, herd, gallery shots)
 assets/openbot.svg  OpenBot's own icon
 assets/runcomputer.svg  Runcomputer's own logo
 ```
@@ -40,7 +41,7 @@ assets/runcomputer.svg  Runcomputer's own logo
 - **Redaction bars** on the headlines, lifted on load.
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`).
 - **Site mark** — a redaction block crossed by a slash, used in the header and as the favicon. `assets/logo.svg` is the editable source.
-- **Flat-vector cow** on the FreeMilk page, drawn inline as SVG, alongside the real app icon.
+- **Guide 02 uses FreeMilk's own look**: cream and navy palette, a golden-hour meadow behind the hero, the desk scene, the herd, and the integrations cloud — all their official artwork, with `body.fm-page` overriding the site tokens.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.
 
 
