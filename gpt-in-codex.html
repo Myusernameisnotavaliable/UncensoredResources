@@ -49,26 +49,61 @@
     </ul>
     <div class="os" role="group" aria-label="Choose your system"><button class="ostab" type="button" data-os="mac" aria-pressed="true">Mac</button><button class="ostab" type="button" data-os="win" aria-pressed="false">Windows</button><button class="ostab" type="button" data-os="linux" aria-pressed="false">Linux</button></div>
 
-    <div class="panel panel--codex">
-      <div class="panel-left">
-        <span class="appicon appicon--glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg>
-        </span>
-        <p class="pname">Codex</p>
-        <p class="psub">OmniAI key · GPT 6.1 Sol</p>
-        <a class="btn" href="#steps">Start the six steps <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="win" aria-hidden="true">
-        <div class="win-bar">
-          <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
-          <span class="win-title">~/.codex/config.toml</span>
+    <div class="hero-app">
+      <div class="hero-app-head">
+        <span class="appicon appicon--glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg></span>
+        <div>
+          <p class="pname">Codex</p>
+          <p class="psub">OmniAI key · GPT 6.1 Sol · thinking slider</p>
         </div>
-        <div class="win-body">
-          <div class="setrow"><span class="sk">model</span><span class="sv"><b>gpt-6.1-sol</b></span></div>
-          <div class="setrow"><span class="sk">model_provider</span><span class="sv">OpenAI</span></div>
-          <div class="setrow"><span class="sk">base_url</span><span class="sv">sub.omniai.cc/v1</span></div>
-          <div class="setrow"><span class="sk">reasoning_effort</span><span class="sv">medium</span></div>
-          <div class="setrow"><span class="sk">thinking slider</span><span class="sv"><b>unlocked</b></span></div>
+        <a class="btn btn--codex" href="#steps">Start the six steps <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="appwin" aria-hidden="true">
+        <div class="appwin-bar">
+          <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
+          <span class="appwin-title"><b>UncensoredResources</b> · new task</span>
+          <span class="appwin-model">6.1 Sol · Medium</span>
+        </div>
+        <div class="appwin-body">
+          <div class="appwin-side">
+            <div class="side-search">Search</div>
+            <div class="side-label">Tasks</div>
+            <div class="side-item is-active">
+              <span class="side-av" style="background:#9db0ff">1</span>
+              <span class="side-txt"><b>Fix the guide cards</b><small>2 files changed</small></span>
+              <span class="side-time">now</span>
+            </div>
+            <div class="side-item">
+              <span class="side-av" style="background:#7fe0b4">2</span>
+              <span class="side-txt"><b>Add Guide 04</b><small>done</small></span>
+              <span class="side-time">1h</span>
+            </div>
+            <div class="side-label">Settings</div>
+            <div class="side-item">
+              <span class="side-av" style="background:#f0b27a">M</span>
+              <span class="side-txt"><b>Model</b><small>gpt-6.1-sol</small></span>
+            </div>
+            <div class="side-item">
+              <span class="side-av" style="background:#d6adf2">T</span>
+              <span class="side-txt"><b>Thinking</b><small>Medium</small></span>
+            </div>
+          </div>
+
+          <div class="appwin-main">
+            <div class="appwin-chat">
+              <div class="step">1 step · 2s</div>
+              <div class="bub bub--me">The guide cards sit too wide on desktop. Fix it and check it at 393px.</div>
+              <div class="step">3 steps · 11s</div>
+              <div class="bub">Found it — <code>.guides</code> inherits the article measure. Constraining to 820px and centring.</div>
+              <div class="files">
+                <span class="file"><span class="file-ic"></span><span><b>styles.css</b><small>+6 −2</small></span></span>
+                <span class="file"><span class="file-ic"></span><span><b>index.html</b><small>+1 −1</small></span></span>
+              </div>
+              <div class="bub bub--ok">Checked at 1280 and 393px, both themes. No overflow.</div>
+            </div>
+            <div class="composer"><span class="plus">+</span>Ask Codex for a change<span class="send">↑</span></div>
+          </div>
         </div>
       </div>
     </div>
