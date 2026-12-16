@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenBot: a team of AI agents on your computer — UncensoredResources</title>
+<meta name="description" content="OpenBot runs Codex, Claude Code, Gemini, Grok and local models as named agents that hand work to each other. Free for personal use, open source, macOS, Windows and Linux.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenBot: a team of AI agents on your computer">
+<meta property="og:description" content="Named agents that hand off work, on the AI plans you already pay for. Free for personal use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Crect x='29' y='8' width='13' height='48' fill='%23f3f2ed' transform='rotate(28 32 32)'/%3E%3Crect x='13' y='27' width='38' height='10' fill='%232b41ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html"><span class="mark-sq" aria-hidden="true"></span>UncensoredResources</a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Site">
+        <a class="navlink" href="index.html">Guides</a>
+        <a class="navlink navlink--hide" href="https://github.com/Myusernameisnotavaliable/uncensoredresources">GitHub</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <a class="back" href="index.html">← All guides</a>
+    <p class="eyebrow">Guide 04 · Desktop app</p>
+    <h1>OpenBot: a <span class="redact" style="--d:.35s">team of agents</span> on your computer.</h1>
+    <p class="lede">Not one chatbot. Named agents — Ada, Grace, Linus — each with its own instructions and workspace, passing work to each other while you watch. It runs on the AI plans you already pay for.</p>
+    <ul class="meta">
+      <li>6 min read</li>
+      <li>Free for personal use</li>
+      <li>Open source</li>
+      <li>5 platforms</li>
+    </ul>
+
+    <div class="panel panel--ob">
+      <div class="panel-left">
+        <img class="appicon" src="assets/openbot.svg" alt="The OpenBot logo: a lilac tile with a black star burst" width="74" height="74">
+        <p class="pname">OpenBot</p>
+        <p class="psub">macOS 13+ · Windows 10+ · Linux · iOS · Android</p>
+        <a class="btn" href="https://openbot.run/download">Download OpenBot <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="panel-code" aria-hidden="true">
+        <pre>#launch
+Ada   9:12  The sign-in test fails on Safari.
+            Linus, can you take it?
+Linus 9:26  Fixed in session.ts.
+            Grace, can you review it?
+Grace 9:31  Looks good. I merged it.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sect">What it is</h2>
+    <p>OpenBot is a desktop app that hosts several AI agents at once. Each agent has a name, its own instructions and its own workspace, and they talk to each other in channels — handing off tasks, sharing files, asking for a review. The whole thing runs on your machine, not on a server you rent.</p>
+    <p>It doesn't sell you model access. It drives the agents you already have a plan for: Codex signs in with your ChatGPT plan, Claude Code with your Claude plan, Gemini with a Google AI Pro or Ultra plan. OpenCode has free models that need no account at all.</p>
+
+    <div class="grid">
+      <div class="mini"><h4>Agents as teammates</h4><p>Each one has a name, instructions and a workspace. They message each other and hand off work.</p></div>
+      <div class="mini"><h4>Your plan, not theirs</h4><p>Codex, Claude Code, Gemini, Grok, Cursor, Cline, OpenCode, Muse Code, Pi, Mercury — or a local model.</p></div>
+      <div class="mini"><h4>On your computer</h4><p>Workspaces, conversations, files and browser data stay on the machine running OpenBot.</p></div>
+      <div class="mini"><h4>Multiplayer</h4><p>Invite real teammates into the same channels. People and agents work on the same project.</p></div>
+    </div>
+
+    <h2 class="sect">Which agents it can drive</h2>
+    <p>This is the part that makes it worth installing: it's a front end for almost everything, including the tools in the other guides on this site.</p>
+
+    <div class="models">
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/openai.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Codex</span><span class="mdetail">Signs in with your ChatGPT plan</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/claude-color.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Claude Code</span><span class="mdetail">Signs in with your Claude plan</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/google.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Gemini</span><span class="mdetail">Google AI Pro or Ultra plan</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/grok.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Grok</span><span class="mdetail">xAI</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/agents/cursor.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Cursor</span><span class="mdetail">Cursor's agent</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/agents/cline.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Cline</span><span class="mdetail">Open-source coding agent</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/agents/opencode.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">OpenCode</span><span class="mdetail">Free models, no account needed</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/agents/inception.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Mercury</span><span class="mdetail">Inception's models</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/agents/ollama.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Ollama &amp; LM Studio</span><span class="mdetail">Local models, nothing leaves the machine</span></div></div>
+    </div>
+    <p class="small">Also Muse Code and Pi, any agent that speaks the Agent Client Protocol (Goose, Qwen Code), and any OpenAI-compatible endpoint — which means a Runcomputer key from <a href="runcomputer.html">Guide 03</a> works here too.</p>
+
+    <h2 class="sect">How to start</h2>
+    <ol class="flow">
+      <li><b>Download and connect a provider.</b><span>Grab the app for macOS, Windows or Linux, then sign in to whichever agent you already use. Nothing else to configure.</span></li>
+      <li><b>Describe the agent you want, in one prompt.</b><span>Read the instructions it writes for itself, adjust them, save. That's your teammate.</span></li>
+      <li><b>Send it work.</b><span>Messages queue up until the agent is free, so you can pile on tasks without waiting.</span></li>
+      <li><b>Add more agents when one isn't enough.</b><span>Give them different providers or different jobs, then let them hand work to each other in a channel.</span></li>
+    </ol>
+
+    <h2 class="sect">Where to download</h2>
+    <div class="card">
+      <h3>Free for personal use</h3>
+      <p>Get it from <a href="https://openbot.run/download">openbot.run/download</a>. Every feature is included at $0 — there's no paid tier that unlocks things. You pay only your AI provider, through the plan or API key you already have.</p>
+      <p class="small">macOS 13 or newer on Apple silicon or Intel · Windows 10 or newer on x64 · Linux on x64 or arm64 as an AppImage. There are also iPhone, Android and Chrome apps that connect back to the computer running OpenBot.</p>
+    </div>
+
+    <h2 class="sect">Good to know</h2>
+    <ul class="plain">
+      <li><b>“Free” has a boundary.</b> Personal and other noncommercial use is free. Commercial use needs a separate licence, and the source is under PolyForm Noncommercial 1.0.0 — open to read and change, not to sell.</li>
+      <li><b>Agents act without asking.</b> They can read and change files, run commands, use the network and drive the built-in browser. Give them tasks you trust, and keep backups.</li>
+      <li><b>Your data stays local, your prompts don't.</b> Workspaces and files stay on your computer, but the provider you pick receives whatever your agents send it.</li>
+      <li><b>Plans do run out.</b> When one hits its limit — or the provider is down — an agent can move to a backup model on another provider, keeping its chat and workspace, with a note in the chat showing the switch.</li>
+      <li><b>It's genuinely open.</b> The whole source is on <a href="https://github.com/openbot-hub/openbot">GitHub</a>, so you can check what it does rather than take the marketing's word for it.</li>
+    </ul>
+
+    <div class="nextguide">
+      <span class="ng-label">Also read</span>
+      <a href="runcomputer.html">Guide 03 — Runcomputer, 78 models behind one key →</a>
+    </div>
+
+    <footer>
+      <span>UncensoredResources, Guide 04. Details from openbot.run, December 2026.</span>
+      <span>Open source · MIT</span>
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
