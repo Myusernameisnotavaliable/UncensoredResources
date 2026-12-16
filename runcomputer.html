@@ -57,46 +57,29 @@
         <a class="btn btn--rc" href="https://runcomputer.id/?lang=en">Get an API key <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="appwin" aria-hidden="true">
-        <div class="appwin-bar">
-          <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
-          <span class="appwin-title"><b>Console</b> · playground</span>
-          <span class="appwin-model">rc_live_••••</span>
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+          <span class="win-title">POST /v1/chat/completions</span>
+          <span class="win-badge">200 OK</span>
         </div>
-        <div class="appwin-body">
-          <div class="appwin-side">
-            <div class="side-search">Filter models</div>
-            <div class="side-label">Free</div>
-            <div class="side-item is-active">
-              <span class="side-av" style="background:#5786FE;color:#fff">D</span>
-              <span class="side-txt"><b>Flash 1214 Free</b><small>$0 in · $0 out</small></span>
-            </div>
-            <div class="side-label">Cheap</div>
-            <div class="side-item">
-              <span class="side-av" style="background:#5786FE;color:#fff">D</span>
-              <span class="side-txt"><b>Flash 1017</b><small>$0.005 / M</small></span>
-            </div>
-            <div class="side-item">
-              <span class="side-av" style="background:#6C4CF1;color:#fff">S</span>
-              <span class="side-txt"><b>SubQ Savant 1.4</b><small>$0.005 / M</small></span>
-            </div>
-            <div class="side-item">
-              <span class="side-av" style="background:#f0b27a">Q</span>
-              <span class="side-txt"><b>Qwen 3.7 Flash</b><small>$0.038 / M</small></span>
-            </div>
-          </div>
-
-          <div class="appwin-main">
-            <div class="appwin-chat">
-              <div class="step">POST /v1/chat/completions · 200 OK</div>
-              <div class="bub bub--me">Halo! <code>deepseek-v4.1-flash-1214-free</code></div>
-              <div class="step">1.4s · $0.000000</div>
-              <div class="bub">Halo! Ada yang bisa saya bantu hari ini?</div>
-              <div class="bub bub--me">Which model should I use for coding?</div>
-              <div class="step">0.9s · $0.000031</div>
-              <div class="bub bub--ok">For cheap coding, try <code>qwen4-35b-a3b-uncensored</code> — $0.076 per million in.</div>
-            </div>
-            <div class="composer"><span class="plus">+</span>Message a model<span class="send">↑</span></div>
+        <div class="win-body">
+          <div class="reqline"><span class="m-verb">POST</span> https://api.runcomputer.id/v1/chat/completions</div>
+          <div class="setrow"><span class="sk">model</span><span class="sv"><b>deepseek-v4.1-flash-1214-free</b></span></div>
+          <div class="setrow"><span class="sk">Authorization</span><span class="sv">Bearer rc_live_••••••••</span></div>
+          <div class="setrow"><span class="sk">latency</span><span class="sv">1.4s</span></div>
+          <div class="setrow"><span class="sk">cost</span><span class="sv"><b>$0.000000</b></span></div>
+          <div class="resp">
+            <div class="resp-head">response</div>
+            <pre>{
+  "choices": [{
+    "message": {
+      "role": "assistant",
+      "content": "Halo! Ada yang bisa saya bantu hari ini?"
+    }
+  }],
+  "usage": { "prompt_tokens": 12, "completion_tokens": 9 }
+}</pre>
           </div>
         </div>
       </div>

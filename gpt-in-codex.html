@@ -56,53 +56,27 @@
           <p class="pname">Codex</p>
           <p class="psub">OmniAI key · GPT 6.1 Sol · thinking slider</p>
         </div>
-        <a class="btn btn--codex" href="#steps">Start the six steps <span aria-hidden="true">→</span></a>
+        <a class="btn btn--codex" href="#steps">Copy the settings <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="appwin" aria-hidden="true">
-        <div class="appwin-bar">
-          <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
-          <span class="appwin-title"><b>UncensoredResources</b> · new task</span>
-          <span class="appwin-model">6.1 Sol · Medium</span>
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+          <span class="win-title">~/.codex/config.toml</span>
+          <span class="win-badge">saved</span>
         </div>
-        <div class="appwin-body">
-          <div class="appwin-side">
-            <div class="side-search">Search</div>
-            <div class="side-label">Tasks</div>
-            <div class="side-item is-active">
-              <span class="side-av" style="background:#9db0ff">1</span>
-              <span class="side-txt"><b>Fix the guide cards</b><small>2 files changed</small></span>
-              <span class="side-time">now</span>
-            </div>
-            <div class="side-item">
-              <span class="side-av" style="background:#7fe0b4">2</span>
-              <span class="side-txt"><b>Add Guide 04</b><small>done</small></span>
-              <span class="side-time">1h</span>
-            </div>
-            <div class="side-label">Settings</div>
-            <div class="side-item">
-              <span class="side-av" style="background:#f0b27a">M</span>
-              <span class="side-txt"><b>Model</b><small>gpt-6.1-sol</small></span>
-            </div>
-            <div class="side-item">
-              <span class="side-av" style="background:#d6adf2">T</span>
-              <span class="side-txt"><b>Thinking</b><small>Medium</small></span>
-            </div>
-          </div>
-
-          <div class="appwin-main">
-            <div class="appwin-chat">
-              <div class="step">1 step · 2s</div>
-              <div class="bub bub--me">The guide cards sit too wide on desktop. Fix it and check it at 393px.</div>
-              <div class="step">3 steps · 11s</div>
-              <div class="bub">Found it — <code>.guides</code> inherits the article measure. Constraining to 820px and centring.</div>
-              <div class="files">
-                <span class="file"><span class="file-ic"></span><span><b>styles.css</b><small>+6 −2</small></span></span>
-                <span class="file"><span class="file-ic"></span><span><b>index.html</b><small>+1 −1</small></span></span>
-              </div>
-              <div class="bub bub--ok">Checked at 1280 and 393px, both themes. No overflow.</div>
-            </div>
-            <div class="composer"><span class="plus">+</span>Ask Codex for a change<span class="send">↑</span></div>
+        <div class="win-body">
+          <div class="setrow"><span class="sk">model_catalog_json</span><span class="sv">~/.codex/models.json</span></div>
+          <div class="setrow"><span class="sk">model_provider</span><span class="sv">OpenAI</span></div>
+          <div class="setrow"><span class="sk">model</span><span class="sv"><b>gpt-6.1-sol</b></span></div>
+          <div class="setrow"><span class="sk">review_model</span><span class="sv"><b>gpt-6.1-sol</b></span></div>
+          <div class="setrow"><span class="sk">base_url</span><span class="sv">https://sub.omniai.cc/v1</span></div>
+          <div class="setrow"><span class="sk">wire_api</span><span class="sv">responses</span></div>
+          <div class="setrow"><span class="sk">model_reasoning_effort</span><span class="sv">medium</span></div>
+          <div class="setrow"><span class="sk">api_key_model_discovery</span><span class="sv"><b>true</b></span></div>
+          <div class="slider-row">
+            <span class="sk">Thinking</span>
+            <span class="ladder"><span>Low</span><span>Medium</span><span>High</span><span>Extra</span><span>Max</span></span>
           </div>
         </div>
       </div>
