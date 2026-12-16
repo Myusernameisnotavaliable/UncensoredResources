@@ -18,6 +18,7 @@ free-milk.html      guide 02
 styles.css          all styling, shared by every page
 app.js              shared behaviour, loaded by every page
 assets/             the real FreeMilk app icon
+assets/logo.svg     the site mark: a redaction block with a slash through it
 assets/models/      provider marks (Z.ai, DeepSeek, OpenAI, Anthropic, Moonshot)
 ```
 
@@ -30,6 +31,7 @@ assets/models/      provider marks (Z.ai, DeepSeek, OpenAI, Anthropic, Moonshot)
 - **Copy buttons** on every command.
 - **Redaction bars** on the headlines, lifted on load.
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`).
+- **Site mark** — a redaction block crossed by a slash, used in the header and as the favicon. `assets/logo.svg` is the editable source.
 - **Flat-vector cow** on the FreeMilk page, drawn inline as SVG, alongside the real app icon.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.
 

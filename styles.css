@@ -51,10 +51,9 @@ body::before{
 .top{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:var(--bg);padding-top:env(safe-area-inset-top)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .mark{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;letter-spacing:-.01em}
-.mark-sq{width:20px;height:20px;border-radius:6px;flex:0 0 auto;background:var(--ink);position:relative;overflow:hidden}
-.mark-sq::before,.mark-sq::after{content:"";position:absolute;left:4px;height:3.5px;border-radius:1px}
-.mark-sq::before{top:5px;right:4px;background:var(--acc)}
-.mark-sq::after{top:11.5px;width:7px;background:var(--bg)}
+.mark-sq{width:24px;height:24px;border-radius:7px;flex:0 0 auto;background:var(--ink);position:relative;overflow:hidden}
+.mark-sq::before{content:"";position:absolute;left:11px;top:3px;width:5px;height:18px;background:var(--bg);transform:rotate(28deg)}
+.mark-sq::after{content:"";position:absolute;left:5px;top:10px;width:14px;height:4px;background:var(--acc)}
 .top-right{display:flex;align-items:center;gap:10px}
 .pill{font:500 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
 .theme{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;padding:0;transition:.18s}
