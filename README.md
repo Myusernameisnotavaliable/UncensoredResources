@@ -6,14 +6,14 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 
 | Guide | Page | What it covers |
 | --- | --- | --- |
-| 01 | `astra-in-codex.html` | Connect the **Codex** app to an **OmniAI** API key to get **GPT 6.3 Astra** and a thinking-level slider. Mac, Windows, Linux. |
+| 01 | `gpt-in-codex.html` | Connect the **Codex** app to an **OmniAI** API key to get **GPT 6.1 Sol** and a thinking-level slider. Mac, Windows, Linux. |
 | 02 | `free-milk.html` | **FreeMilk** — what an AI coding agent on your Mac is for, how it works, where to download it. |
 
 ## Structure
 
 ```
 index.html          home: hero + one card per guide
-astra-in-codex.html guide 01
+gpt-in-codex.html  guide 01
 free-milk.html      guide 02
 styles.css          all styling, shared by every page
 app.js              shared behaviour, loaded by every page

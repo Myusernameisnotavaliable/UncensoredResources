@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>GPT 6.3 Astra in Codex — UncensoredResources</title>
-<meta name="description" content="Six steps, about ten minutes: connect the Codex app to an OmniAI API key to get GPT 6.3 Astra and a thinking-level slider. Mac, Windows and Linux.">
+<title>GPT 6.1 Sol in Codex — UncensoredResources</title>
+<meta name="description" content="Six steps, about ten minutes: connect the Codex app to an OmniAI API key to get GPT 6.1 Sol and a thinking-level slider. Mac, Windows and Linux.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GPT 6.3 Astra in Codex — UncensoredResources">
+<meta property="og:title" content="GPT 6.1 Sol in Codex — UncensoredResources">
 <meta property="og:description" content="Six steps, about ten minutes. Copy, paste, done. No coding needed.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Crect x='29' y='8' width='13' height='48' fill='%23f3f2ed' transform='rotate(28 32 32)'/%3E%3Crect x='13' y='27' width='38' height='10' fill='%232b41ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
   <section class="hero wrap">
     <a class="back" href="index.html">← All guides</a>
     <p class="eyebrow">Mac · Windows · Linux</p>
-    <h1>Get <span class="redact" style="--d:.35s">GPT 6.3 Astra</span> inside <span class="redact" style="--d:.75s">Codex.</span></h1>
+    <h1>Get <span class="redact" style="--d:.35s">GPT 6.1 Sol</span> inside <span class="redact" style="--d:.75s">Codex.</span></h1>
     <p class="lede">Six steps, about ten minutes. Copy, paste, done. No coding needed.</p>
     <ul class="meta">
       <li>6 steps</li>
@@ -115,8 +115,8 @@
       <p>Paste the block below at the <b>very top</b>, above anything already there, then save (<b><span class="mod">Cmd</span> + S</b>). If the file already has lines like <code>model =</code> or a <code>[features]</code> section, delete the old copies so each appears once.</p>
       <div class="blk"><pre>model_catalog_json = "<span class="pfx">/Users/</span><span class="u">YOURNAME</span>/.codex/models.json"
 model_provider = "OpenAI"
-model = "gpt-5.5"
-review_model = "gpt-5.5"
+model = "gpt-6.1-sol"
+review_model = "gpt-6.1-sol"
 model_reasoning_effort = "medium"
 disable_response_storage = true
 network_access = "enabled"
@@ -155,7 +155,7 @@ goals = true</pre><button class="cp" type="button">Copy</button></div>
 
     <div class="step" id="s6"><div class="rail"><span class="n">6</span></div><div class="body">
       <h2>Restart and test</h2>
-      <p>Fully quit Codex (<span class="o mac"><b>Cmd + Q</b></span><span class="o win linux">close the window and check it isn’t still running in the tray</span>), reopen it, and start a <b>new task</b>. Click the model button at the bottom right: you’ll see <b>6.3 Astra</b> and a slider. Type “hi”. A normal reply means it works.</p>
+      <p>Fully quit Codex (<span class="o mac"><b>Cmd + Q</b></span><span class="o win linux">close the window and check it isn’t still running in the tray</span>), reopen it, and start a <b>new task</b>. Click the model button at the bottom right: you’ll see <b>6.1 Sol</b> and a slider. Type “hi”. A normal reply means it works.</p>
       <div class="lv"><span>Low</span><span>Medium</span><span>High</span><span>Extra High</span><span>Max</span><span>Ultra</span><span>Persistent</span></div>
       <p class="small">Start on Medium. Higher is slower and may cost more of your balance. If a level errors, step down one.</p>
     </div></div>
@@ -175,7 +175,8 @@ goals = true</pre><button class="cp" type="button">Copy</button></div>
     <h2 class="sect">Good to know</h2>
     <ul class="plain">
       <li><b>Guard your key.</b> Anyone with it can spend your balance. Never share it in a screenshot or screen recording. If it leaks, make a new one.</li>
-      <li><b>“6.3 Astra” is the service’s label.</b> You can’t easily verify what runs behind it, so judge it by results. Codex saying “powered by GPT-5” is normal and proves nothing.</li>
+      <li><b>Model names are the service’s labels.</b> You can’t easily verify what runs behind them, so judge by results. Codex saying “powered by GPT-5” is normal and proves nothing.</li>
+      <li><b>Models come and go.</b> GPT 6.3 Astra was offered when this guide was first written and has since been withdrawn. If a name in step 3 stops working, open OmniAI’s panel and swap <code>model</code> for one it currently lists.</li>
       <li><b>Tested on Mac.</b> The Windows and Linux commands follow the same steps but haven’t been tried on those systems yet. If one fails, read the error and ask for help.</li>
       <li><b>Permissions.</b> The bottom-left box in Codex either asks before acting on your Mac or approves for you. Pick what you’re comfortable with.</li>
     </ul>
