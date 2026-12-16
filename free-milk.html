@@ -47,14 +47,48 @@
       <li>No cloud IDE</li>
     </ul>
 
-    <div class="panel">
+    <div class="panel panel--fmk">
       <div class="panel-left">
         <img class="appicon" src="assets/freemilk-icon.png" alt="The FreeMilk app icon: a milk bottle on a dark tile" width="74" height="74">
         <p class="pname">FreeMilk</p>
         <p class="psub">AI coding agent · v2.5.0 · free</p>
         <a class="btn" href="https://freemilk.app">Download for Mac <span aria-hidden="true">→</span></a>
       </div>
-      <div>
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+          <span class="win-title">thread · this site</span>
+        </div>
+        <div class="win-body">
+          <div class="msgs">
+            <div class="msg">
+              <span class="av" style="background:#eef0f6;color:#0b0e14">Y</span>
+              <div class="msg-body">
+                <div class="msg-head"><span class="msg-name">You</span><span class="msg-time">14:02</span></div>
+                <p class="msg-text">The guide cards sit too wide on desktop. Fix it and check it at 393px.</p>
+              </div>
+            </div>
+            <div class="msg msg--agent">
+              <span class="av" style="background:#2b41ff;color:#fff">FM</span>
+              <div class="msg-body">
+                <div class="msg-head"><span class="msg-name">FreeMilk</span><span class="msg-time">14:03</span></div>
+                <p class="msg-text">Found it: <code>.guides</code> inherits the article measure. Constraining it to 820px and centring.</p>
+              </div>
+            </div>
+            <div class="msg-sys">2 files changed · +6 −2</div>
+            <div class="msg msg--ok">
+              <span class="av" style="background:#2b41ff;color:#fff">FM</span>
+              <div class="msg-body">
+                <div class="msg-head"><span class="msg-name">FreeMilk</span><span class="msg-time">14:05</span></div>
+                <p class="msg-text">Checked at 1280 and 393px, both themes. No overflow. <span class="msg-tag">done</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mascot">
         <svg class="cow" viewBox="0 0 300 232" aria-hidden="true">
           <defs>
             <clipPath id="cowBody"><ellipse cx="182" cy="118" rx="76" ry="49"/></clipPath>
@@ -119,7 +153,7 @@
           <path d="M96 205c2-8 6-12 8-14M104 205c0-7-2-12-4-15M112 205c2-7 6-10 9-11" fill="none" stroke="#7cb063" stroke-width="3.5" stroke-linecap="round"/>
           <path d="M214 206c1-7 4-11 6-13M221 206c0-6-2-10-4-13" fill="none" stroke="#7cb063" stroke-width="3.5" stroke-linecap="round"/>
         </svg>
-      </div>
+      <p class="small">FreeMilk’s herd. Drawn for this guide — the app ships the bottle, not the cows.</p>
     </div>
   </section>
 
