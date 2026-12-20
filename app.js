@@ -21,12 +21,22 @@
     var stored = null;
     try { stored = localStorage.getItem('ur-theme'); } catch (e) {}
     applyTheme(stored);
+
     tbtn.addEventListener('click', function () {
       var now = root.getAttribute('data-theme');
       var next = now === 'dark' ? 'light' : now === 'light' ? 'dark' : (sysDark() ? 'light' : 'dark');
       applyTheme(next);
       try { localStorage.setItem('ur-theme', next); } catch (e) {}
     });
+
+    /* with no explicit choice, keep following the system while the page is open */
+    if (mq) {
+      var onScheme = function () {
+        if (!root.getAttribute('data-theme')) { applyTheme(null); }
+      };
+      if (mq.addEventListener) { mq.addEventListener('change', onScheme); }
+      else if (mq.addListener) { mq.addListener(onScheme); }
+    }
   }
 
   /* ---------- OS switcher (guide 01 only) ---------- */

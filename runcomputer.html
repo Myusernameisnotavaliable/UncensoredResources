@@ -2,18 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Runcomputer: 78 models behind one key — UncensoredResources</title>
+<title>Runcomputer: 75 models behind one key — UncensoredResources</title>
 <meta name="description" content="What Runcomputer is, how its API works, what it costs, and which of its models are genuinely free. Prices and model names taken from its live catalog.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Runcomputer: 78 models behind one key">
-<meta property="og:description" content="One endpoint, 78 models, one key. What it is, how to use it, and what the free tier really is.">
+<meta property="og:title" content="Runcomputer: 75 models behind one key">
+<meta property="og:description" content="One endpoint, 75 models, one key. What it is, how to use it, and what the free tier really is.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Crect x='29' y='8' width='13' height='48' fill='%23f3f2ed' transform='rotate(28 32 32)'/%3E%3Crect x='13' y='27' width='38' height='10' fill='%232b41ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+/* set the theme before first paint so a saved dark theme never flashes white */
+(function(){try{var t=localStorage.getItem('ur-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -38,7 +42,7 @@
   <section class="hero wrap">
     <a class="back" href="index.html">← All guides</a>
     <p class="eyebrow">Guide 03 · API platform</p>
-    <h1>Runcomputer: <span class="redact" style="--d:.35s">78 models</span>, one key.</h1>
+    <h1>Runcomputer: <span class="redact" style="--d:.35s">75 models</span>, one key.</h1>
     <p class="lede">An aggregator that sits in front of OpenAI, Anthropic, Google, DeepSeek and the rest, and hands you a single OpenAI-compatible endpoint. Change the model name in your code and you're on a different provider.</p>
     <ul class="meta">
       <li>7 min read</li>
@@ -52,7 +56,7 @@
         <img class="appicon" src="assets/runcomputer.svg" alt="The Runcomputer logo: a red tile with three white lines" width="52" height="52">
         <div>
           <p class="pname">Runcomputer</p>
-          <p class="psub">78+ models · one endpoint · USD pricing</p>
+          <p class="psub">75+ models · one endpoint · per-million pricing</p>
         </div>
         <a class="btn btn--rc" href="https://runcomputer.id/?lang=en">Get an API key <span aria-hidden="true">→</span></a>
       </div>
@@ -87,7 +91,7 @@
 
     <div class="card">
       <h3>What it is</h3>
-      <p>Runcomputer (<a href="https://runcomputer.id/?lang=en">runcomputer.id</a>) is a reseller of model access, run out of Jakarta and Tokyo. You create an account, generate one key, and that key talks to every model in its catalog through the same URL. Prices are per million tokens in US dollars, and the list is long: 78 models at the time of writing, including a handful of image and video models.</p>
+      <p>Runcomputer (<a href="https://runcomputer.id/?lang=en">runcomputer.id</a>) is a reseller of model access, run out of Jakarta and Tokyo. You create an account, generate one key, and that key talks to every model in its catalog through the same URL. Prices are per million tokens in US dollars, and the list is long: 75 models at the time of writing, including a handful of image and video models.</p>
       <p class="small">It also has an Android app, and a monthly token plan if you'd rather not count tokens.</p>
     </div>
   </section>
@@ -157,16 +161,16 @@ print(resp.choices[0].message.content)</pre><button class="cp" type="button">Cop
 
     <div class="models">
       <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/openai.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">OpenAI</span><span class="mdetail">GPT-6.1 Sol $0.477 · GPT-6 Luna $0.098 · gpt-6-sol $0.689 · gpt-6.1-terra $0.233 · gpt-oss-120b $0.597 · GPT Image 2.5 Flare (image)</span></div></div>
-      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/anthropic.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Anthropic</span><span class="mdetail">Claude Haiku 5.5 $0.146 · claude-sonnet-5 $0.743 · Claude Sonnet 5.5 $0.890 · Claude Opus 5.5 $1.655 · Claude Fable 5 $4.910</span></div></div>
-      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/deepseek-color.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">DeepSeek</span><span class="mdetail">V4.1 Flash 1017 $0.005 · V4.1 Flash 1214 Free $0 · V4.1 Flash 1214 $0.119 · v4-pro $1.541 · uncensored variants from $0.358</span></div></div>
-      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/google.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Google</span><span class="mdetail">gemini-3.5-flash $1.552 · gemini-3.5-flash-lite $0.217 · gemini-3.6-flash $0.564 · gemma-4-31b-it $0.298 · Gemma 4 26B Uncensored $0.201</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/anthropic.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Anthropic</span><span class="mdetail">Claude Haiku 5.5 $0.174 · claude-sonnet-5 $0.743 · Claude Sonnet 5.5 $0.890 · Claude Opus 5.5 $1.655 · Claude Fable 5 $4.910</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/deepseek-color.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">DeepSeek</span><span class="mdetail">V4.1 Flash 1017 $0.005 · V4.1 Flash 1214 Free $0 · V4.1 Flash 1214 $0.081 · v4-pro $1.541 · uncensored variants from $0.358</span></div></div>
+      <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/google.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Google</span><span class="mdetail">gemini-3.5-flash $1.904 · gemini-3.5-flash-lite $0.282 · gemini-3.6-flash $0.564 · gemma-4-31b-it $0.298 · Gemma 4 26B Uncensored $0.201</span></div></div>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/zai.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Z.ai</span><span class="mdetail">glm-5.3-flash $0.222 · glm-5.3-flash-uncensored $0.098 · glm-5.3-uncensored $0.798 · glm-5.2 / glm-5.4 $1.660</span></div></div>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/qwen-color.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Qwen</span><span class="mdetail">Qwen 3.7 Flash $0.038 · qwen3.8-flash $0.087 · qwen4-35b-a3b-uncensored $0.076 · Qwen 4 Max $2.685</span></div></div>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/kimi.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Moonshot AI</span><span class="mdetail">kimi-k2.6 $1.112 · kimi-k3.1-pro-uncensored $1.779</span></div></div>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/vendors/grok.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">xAI</span><span class="mdetail">Grok 4.7 $2.371 · Grok Imagine (image)</span></div></div>
     </div>
 
-    <p class="small">Names are exactly as they appear in the catalog, including the mixed casing and hyphenation — use them verbatim in the <code>model</code> field. Image models are billed per image, video models per second; neither is priced per token.</p>
+    <p class="small">Names are exactly as they appear in the catalog, including the mixed casing and hyphenation — use them verbatim in the <code>model</code> field. Image models are billed per image, video models per second; neither is priced per token. The catalog labels its prices in dollars and its Indonesian copy says rupiah; the numbers below are the dollar figures its table shows, so check the console before you commit to a budget.</p>
 
     <div class="card card--note">
       <p class="tag">Read this before you spend</p>

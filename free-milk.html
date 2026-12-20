@@ -2,18 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>FreeMilk: an AI coding agent on your Mac — UncensoredResources</title>
-<meta name="description" content="What FreeMilk is for, how it works, and where to download it. A Mac app that puts a long-running AI coding agent inside your own project folder.">
+<title>FreeMilk: the free coding agent — UncensoredResources</title>
+<meta name="description" content="What FreeMilk is for, how it works, and where to download it: a free coding agent for iPhone and Mac, funded by ads, with GLM 5.3 Flash, [redacted] 1214, GPT 6 Luna and Kimi K3.1 Pro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
-<meta property="og:title" content="FreeMilk: an AI coding agent on your Mac">
+<meta property="og:title" content="FreeMilk: the free coding agent">
 <meta property="og:description" content="What it's for, how it works, where to download it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Crect x='29' y='8' width='13' height='48' fill='%23f3f2ed' transform='rotate(28 32 32)'/%3E%3Crect x='13' y='27' width='38' height='10' fill='%232b41ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+/* set the theme before first paint so a saved dark theme never flashes white */
+(function(){try{var t=localStorage.getItem('ur-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,14 +41,14 @@
 <main id="top">
   <section class="hero wrap">
     <a class="back" href="index.html">← All guides</a>
-    <p class="eyebrow">Guide 02 · Mac</p>
-    <h1>FreeMilk, the <span class="redact" style="--d:.35s">AI agent</span> that lives on your Mac.</h1>
-    <p class="lede">Not another chat window. FreeMilk puts an agent inside a folder on your computer and lets it do the work: read the code, write the change, run it, show you the result.</p>
+    <p class="eyebrow">Guide 02 · iPhone and Mac</p>
+    <h1>FreeMilk, the <span class="redact" style="--d:.35s">free coding agent</span>.</h1>
+    <p class="lede">Not another chat window. FreeMilk puts an agent on your phone or your Mac and lets it do the work: read the code, write the change, run it, show you the result — paid for by ads, not by you.</p>
     <ul class="meta">
       <li>5 min read</li>
-      <li>macOS 26+</li>
-      <li>Free download</li>
-      <li>No cloud IDE</li>
+      <li>iPhone · Mac</li>
+      <li>$0, ad-funded</li>
+      <li>Daily allowance</li>
     </ul>
 
     <div class="hero-app">
@@ -52,9 +56,9 @@
         <img class="appicon" src="assets/freemilk-icon.png" alt="The FreeMilk app icon: a milk bottle on a dark tile" width="52" height="52">
         <div>
           <p class="pname">FreeMilk</p>
-          <p class="psub">AI coding agent · v2.5.0 · free · runs on your Mac</p>
+          <p class="psub">AI coding agent · v2.5.0 · free · iPhone and Mac</p>
         </div>
-        <a class="btn btn--fmk" href="https://freemilk.app">Download for Mac <span aria-hidden="true">→</span></a>
+        <a class="btn btn--fmk" href="https://www.freemilk.ai/download/mac">Download for Mac <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="win" aria-hidden="true">
@@ -88,7 +92,7 @@
 
   <section class="wrap">
     <h2 class="sect">What it’s for</h2>
-    <p>FreeMilk is a Mac app for getting software made by describing it. You open a project, say what you want, and an agent works inside that folder: it reads the files that matter, writes the change, runs the command, checks the result, and shows you what it did. When it needs you — a decision, a login, a payment — it stops and asks instead of guessing.</p>
+    <p>FreeMilk is an app for getting software made by describing it. You open a project, say what you want, and an agent works inside that folder: it reads the files that matter, writes the change, runs the command, checks the result, and shows you what it did. When it needs you — a decision, a login, a payment — it stops and asks instead of guessing.</p>
     <p>It’s aimed at the jobs that are annoying to start and tedious to finish:</p>
     <ul class="plain">
       <li><b>Starting something from an idea.</b> A site, a small app, a tool you need once. It scaffolds the project and gets you something running.</li>
@@ -114,33 +118,32 @@
     </div>
 
     <h2 class="sect">Which models it runs</h2>
-    <p>FreeMilk is the agent; the model is the engine behind it. Its picker offers a short, changing list — these are the five on it right now, each with the mark of the company that made it.</p>
+    <p>FreeMilk is the agent; the model is the engine behind it. Its picker offers a short, changing list — these are the four on it right now, split the way the app splits them, each with the mark of the company that made it.</p>
 
     <div class="models">
+      <p class="mgroup">Free models</p>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/models/zai.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">GLM 5.3 Flash</span><span class="mdetail">Z.ai</span></div></div>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/models/deepseek.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">DeepSeek V4.1 Flash <span class="mtag">1214</span></span><span class="mdetail">DeepSeek</span></div></div>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/models/openai.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">GPT 6 Luna</span><span class="mdetail">OpenAI</span></div></div>
 
       <p class="mgroup">Thirsty models</p>
-
-      <div class="mrow"><span class="mlogo" style="--m:url(assets/models/anthropic.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Claude Opus 5.5 <span class="mtag">Promo</span></span><span class="mdetail">Anthropic</span></div></div>
       <div class="mrow"><span class="mlogo" style="--m:url(assets/models/moonshot.svg)" aria-hidden="true"></span><div class="mtext"><span class="mname">Kimi K3.1 Pro <span class="mtag">Promo</span></span><span class="mdetail">Moonshot AI</span></div></div>
     </div>
-    <p class="small">Marks are each company’s own logo, used only to identify the model’s maker; nothing here is endorsed by them. The list is whatever FreeMilk offers at the moment — it changes between releases, and “thirsty” is FreeMilk’s own label for the higher-demand models it groups at the bottom of the list.</p>
+    <p class="small">Marks are each company’s own logo, used only to identify the model’s maker; nothing here is endorsed by them. The list is whatever FreeMilk offers at the moment — it has already changed once (Claude Opus 5.5 was on it earlier and isn’t now). “Thirsty” is FreeMilk’s own label for the higher-demand models, grouped below the divider.</p>
 
     <h2 class="sect">Where to download</h2>
     <div class="card">
-      <h3>FreeMilk for macOS</h3>
-      <p>Download it from <a href="https://freemilk.app">freemilk.app</a>, move the app to Applications, and open it. You’ll need macOS 26 (Tahoe) or later.</p>
+      <h3>FreeMilk for iPhone and Mac</h3>
+      <p>Get it from the <a href="https://apps.apple.com/us/app/milq-ai-mobile-app-builder/id6767423666">App Store</a> for iPhone, or <a href="https://www.freemilk.ai/download/mac">download it for Mac</a> from freemilk.ai. On a Mac you’ll need macOS 26 (Tahoe) or later.</p>
       <p class="small">The app itself is a free download. What it talks to is your call: bring the model provider or API key you already pay for — Guide 01 is the cheapest route to a strong model — and the app runs the agent on top of it.</p>
     </div>
 
     <h2 class="sect">Good to know</h2>
     <ul class="plain">
-      <li><b>It needs a model.</b> FreeMilk is the hands, not the brain. Until you connect a provider, it has nothing to think with.</li>
+      <li><b>The models change.</b> The picker is a living list — Claude Opus 5.5 was on it recently and has since gone. Judge the app by what it does with what’s there.</li>
       <li><b>Permissions are the point.</b> Commands can’t wander your disk. If you ever feel it’s asking too often, that’s the feature working.</li>
-      <li><b>Free download ≠ unlimited tokens.</b> If you connect a paid API key, usage goes on that bill, not this one.</li>
-      <li><b>This site was built with it.</b> Both guides were written, styled and published from inside FreeMilk — which is the most honest review we can give.</li>
+      <li><b>Free ≠ unlimited.</b> You get a daily allowance, and thirsty models have their own tighter cap. No card is ever required, but the allowance does run out each day.</li>
+      <li><b>This site was built with it.</b> Every guide here was written, styled and published from inside a FreeMilk thread — which is the most honest review we can give.</li>
     </ul>
 
     <div class="nextguide">
@@ -149,7 +152,7 @@
     </div>
 
     <footer>
-      <span>UncensoredResources, Guide 02. Details reflect FreeMilk 2.5.0 on macOS 26.</span>
+      <span>UncensoredResources, Guide 02. Details and model list checked December 2026; FreeMilk 2.5.0.</span>
       <span>Open source · MIT</span>
     </footer>
   </section>

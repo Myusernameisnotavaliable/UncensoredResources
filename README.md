@@ -8,12 +8,13 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 | --- | --- | --- |
 | 01 | `gpt-in-codex.html` | Connect the **Codex** app to an **OmniAI** API key to get **GPT 6.1 Sol** and a thinking-level slider. Mac, Windows, Linux. |
 | 02 | `free-milk.html` | **FreeMilk** — the free coding agent: what it's for, how the daily allowance works, where to download it. Uses the app's real herd artwork in a soft cloud card. |
-| 03 | `runcomputer.html` | **Runcomputer** — 78 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
+| 03 | `runcomputer.html` | **Runcomputer** — 75 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
 | 04 | `openbot.html` | **OpenBot** — a team of named AI agents on your computer, driving the plans you already pay for. Free for personal use. |
 
 ## Structure
 
 ```
+404.html            shown for any missing URL
 index.html          home: hero + one card per guide
 gpt-in-codex.html  guide 01
 free-milk.html      guide 02
@@ -39,7 +40,7 @@ assets/runcomputer.svg  Runcomputer's own logo
 - **Fill-in box** for username and API key, injected into every code block live. Nothing leaves the tab — no network calls, no storage of those values.
 - **Copy buttons** on every command.
 - **Redaction bars** on the headlines, lifted on load.
-- **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`).
+- **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`). A tiny inline script in `<head>` applies the saved theme before first paint, so there is no white flash, and the page keeps following the system until you choose.
 - **Site mark** — a redaction block crossed by a slash, used in the header and as the favicon. `assets/logo.svg` is the editable source.
 - **Guide 02's herd card**: FreeMilk's official herd artwork (a Holstein, bison, Angus and Jersey) on a soft white cloud wash, inside the normal site design.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.
