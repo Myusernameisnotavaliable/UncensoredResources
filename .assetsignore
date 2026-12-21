@@ -4,3 +4,4 @@ wrangler.toml
 .gitignore
 .git/**
 .DS_Store
+.tools/**
