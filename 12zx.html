@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GPT 6.3 Astra in Codex via 12ZX — UncensoredResources</title>
+<meta name="description" content="Point the Codex app at 12ZX and run GPT 6.3 Astra on Mac, Windows or Linux. What it is, the exact commands, and the failure modes worth knowing before you start.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPT 6.3 Astra in Codex via 12ZX">
+<meta property="og:description" content="One config block, three systems, and a model OpenAI doesn’t sell.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Crect x='29' y='8' width='13' height='48' fill='%23f3f2ed' transform='rotate(28 32 32)'/%3E%3Crect x='13' y='27' width='38' height='10' fill='%232b41ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+/* set the theme before first paint so a saved dark theme never flashes white */
+(function(){try{var t=localStorage.getItem('ur-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="os-mac">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html"><span class="mark-sq" aria-hidden="true"></span>UncensoredResources</a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Site">
+        <a class="navlink" href="index.html">Guides</a>
+        <a class="navlink navlink--hide" href="https://github.com/Myusernameisnotavaliable/uncensoredresources">GitHub</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <a class="back" href="index.html">← All guides</a>
+    <p class="eyebrow">Guide 05 · Mac · Windows · Linux</p>
+    <h1>GPT 6.3 Astra in Codex, through <span class="redact" style="--d:.35s">12ZX.</span></h1>
+    <p class="lede">One config block per system, one key, and a model you can’t buy from OpenAI. Five steps, and most of the work is copy and paste.</p>
+    <ul class="meta">
+      <li>5 steps</li>
+      <li>~8 minutes</li>
+      <li>3 systems</li>
+      <li>Third-party relay</li>
+    </ul>
+
+    <div class="os" role="group" aria-label="Choose your system">
+      <button class="ostab" type="button" data-os="mac" aria-pressed="true">Mac</button>
+      <button class="ostab" type="button" data-os="win" aria-pressed="false">Windows</button>
+      <button class="ostab" type="button" data-os="linux" aria-pressed="false">Linux</button>
+    </div>
+
+    <div class="hero-app">
+      <div class="hero-app-head">
+        <span class="appicon logo-chip-12zx" aria-hidden="true"><img src="assets/12zx.webp" alt="" width="72" height="22"></span>
+        <div>
+          <p class="pname">12ZX</p>
+          <p class="psub">Relay · gpt-6.3-astra · api.12zx.net</p>
+        </div>
+        <a class="btn btn--zx" href="https://api.12zx.net">Get a key <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+          <span class="win-title">~/.codex/config.toml</span>
+          <span class="win-badge">active</span>
+        </div>
+        <div class="win-body">
+          <div class="setrow"><span class="sk">model</span><span class="sv"><b>gpt-6.3-astra</b></span></div>
+          <div class="setrow"><span class="sk">model_provider</span><span class="sv">zx12</span></div>
+          <div class="setrow"><span class="sk">base_url</span><span class="sv">https://api.12zx.net/v1</span></div>
+          <div class="setrow"><span class="sk">env_key</span><span class="sv">ZX12_API_KEY</span></div>
+          <div class="setrow"><span class="sk">wire_api</span><span class="sv">responses</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="card card--note">
+      <p class="tag">Read this first</p>
+      <h3>12ZX is a relay, not OpenAI</h3>
+      <p>Everything Codex sends goes through 12ZX’s servers — your prompts, your code, and the commands the agent runs. That means they can see all of it, and in principle alter a reply or a command on the way back. The model label is their claim, not something you can verify.</p>
+      <p class="small">So: keep command approvals on, and don’t point this at passwords, private client code, or anything school- or work-owned. If that tradeoff isn’t acceptable, <a href="gpt-in-codex.html">Guide 01</a> sets up the same app through OmniAI, which carries the same caveat; the only clean option is an official OpenAI plan.</p>
+    </div>
+
+    <div class="step" id="s1"><div class="rail"><span class="n">1</span></div><div class="body">
+      <h2>Get a key</h2>
+      <p>Same on every system.</p>
+      <ol class="flow">
+        <li><b>Sign up or log in</b><span>at <a href="https://api.12zx.net">api.12zx.net</a>.</span></li>
+        <li><b>Make sure you have quota.</b><span>On <a href="https://www.12zx.net">www.12zx.net</a>, check in and exchange your compute points.</span></li>
+        <li><b>Create an API token</b><span>and check that it’s <b>enabled</b>.</span></li>
+        <li><b>Check the expiry date,</b><span>then copy the key.</span></li>
+      </ol>
+      <p class="small">Never post your key in chats, screenshots or GitHub. If you already pasted it somewhere, make a new one.</p>
+    </div></div>
+
+    <div class="step" id="s2"><div class="rail"><span class="n">2</span></div><div class="body">
+      <h2>Install Codex</h2>
+      <p class="o mac">Skip this if you already have the app, the CLI or the VS Code extension.</p>
+      <p class="o win">Skip this if you already have it.</p>
+      <p class="o linux">Skip this if you already have it.</p>
+
+      <div class="blk o mac"><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc
+export PATH="$HOME/.local/bin:$PATH"</pre><button class="cp" type="button">Copy</button></div>
+
+      <div class="blk o win"><pre>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre><button class="cp" type="button">Copy</button></div>
+
+      <div class="blk o linux"><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc
+export PATH="$HOME/.local/bin:$PATH"</pre><button class="cp" type="button">Copy</button></div>
+
+      <p class="small o mac">Open <b>Terminal</b> first: <b><span class="mod">Cmd</span> + Space</b>, type Terminal, press Enter.</p>
+      <p class="small o win">Open <b>PowerShell</b>, run it, then close the window and open it again so the new path is picked up.</p>
+      <p class="small o linux">Assumes Bash. Open a terminal with <b>Ctrl + Alt + T</b>.</p>
+    </div></div>
+
+    <div class="step" id="s3"><div class="rail"><span class="n">3</span></div><div class="body">
+      <h2>Point Codex at 12ZX</h2>
+      <p>Paste the whole block, then paste your key when it asks. The key is read without echoing, so it stays off the screen and out of your shell history.</p>
+
+      <div class="blk o mac"><pre>{
+mkdir -p ~/.codex
+[ -f ~/.codex/config.toml ] &amp;&amp; cp ~/.codex/config.toml ~/.codex/config.toml.backup.$(date +%s)
+cat &gt; ~/.codex/config.toml &lt;&lt;'EOF'
+model = "gpt-6.3-astra"
+model_provider = "zx12"
+
+[model_providers.zx12]
+name = "12ZX"
+base_url = "https://api.12zx.net/v1"
+env_key = "ZX12_API_KEY"
+wire_api = "responses"
+EOF
+read -s "k?Paste your 12ZX key and press Enter: "; echo
+echo "export ZX12_API_KEY='$k'" &gt;&gt; ~/.zshrc
+export ZX12_API_KEY="$k"
+launchctl setenv ZX12_API_KEY "$k"
+unset k
+}</pre><button class="cp" type="button">Copy</button></div>
+
+      <div class="blk o win"><pre>&amp; {
+  $dir = "$HOME\.codex"
+  New-Item -ItemType Directory -Force $dir | Out-Null
+  if (Test-Path "$dir\config.toml") {
+    Copy-Item "$dir\config.toml" "$dir\config.toml.backup.$(Get-Date -Format yyyyMMddHHmmss)"
+  }
+  @'
+model = "gpt-6.3-astra"
+model_provider = "zx12"
+
+[model_providers.zx12]
+name = "12ZX"
+base_url = "https://api.12zx.net/v1"
+env_key = "ZX12_API_KEY"
+wire_api = "responses"
+'@ | Set-Content "$dir\config.toml" -Encoding ASCII
+  $s = Read-Host "Paste your 12ZX key and press Enter" -AsSecureString
+  $k = [System.Net.NetworkCredential]::new("", $s).Password
+  [Environment]::SetEnvironmentVariable("ZX12_API_KEY", $k, "User")
+  $env:ZX12_API_KEY = $k
+}</pre><button class="cp" type="button">Copy</button></div>
+
+      <div class="blk o linux"><pre>{
+mkdir -p ~/.codex
+[ -f ~/.codex/config.toml ] &amp;&amp; cp ~/.codex/config.toml ~/.codex/config.toml.backup.$(date +%s)
+cat &gt; ~/.codex/config.toml &lt;&lt;'EOF'
+model = "gpt-6.3-astra"
+model_provider = "zx12"
+
+[model_providers.zx12]
+name = "12ZX"
+base_url = "https://api.12zx.net/v1"
+env_key = "ZX12_API_KEY"
+wire_api = "responses"
+EOF
+read -rsp "Paste your 12ZX key and press Enter: " k; echo
+echo "export ZX12_API_KEY='$k'" &gt;&gt; ~/.bashrc
+export ZX12_API_KEY="$k"
+unset k
+}</pre><button class="cp" type="button">Copy</button></div>
+
+      <p class="small">This <b>replaces</b> your existing Codex config. The block backs the old one up first as <code>config.toml.backup.&lt;number&gt;</code> in the same folder. <code>wire_api = "responses"</code> is the only value Codex accepts now, and <code>env_key</code> is how a custom provider reads its key from the environment.</p>
+    </div></div>
+
+    <div class="step" id="s4"><div class="rail"><span class="n">4</span></div><div class="body">
+      <h2>Start it</h2>
+      <p class="o mac">Run <code>codex</code> in the terminal, or fully quit the app (<b><span class="mod">Cmd</span> + Q</b>) and reopen it. Quitting matters — a window you simply close keeps the old environment.</p>
+      <p class="o win">Run <code>codex</code>, or fully quit the app or VS Code and reopen it.</p>
+      <p class="o linux">Run <code>codex</code> from the terminal.</p>
+      <p class="small">After restarting your Mac, if the app says the key is missing, run the block from step 3 again — <code>launchctl</code> variables don’t survive a reboot.</p>
+    </div></div>
+
+    <div class="step" id="s5"><div class="rail"><span class="n">5</span></div><div class="body">
+      <h2>Test it</h2>
+      <p>Start a new chat and type <code>hi</code>. A reply means you’re done. Pick the model in the picker at the bottom right if Codex doesn’t already show <b>6.3 Astra</b>.</p>
+    </div></div>
+
+    <h2 class="sect">When it breaks</h2>
+    <table class="tbl">
+      <caption>The errors this setup actually produces, and the fix for each</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td><code>401</code> or <code>该令牌状态不可用</code></td><td>The token can’t be used. Check it’s enabled, unexpired and has quota — or make a new one and rerun step 3.</td></tr>
+        <tr><td><code>429 Too Many Requests</code></td><td>Wait a few minutes and send one message. If it keeps happening, change <code>model</code> in <code>config.toml</code> to <code>gpt-6.2-astra</code>.</td></tr>
+        <tr><td><code>503</code></td><td>Likely their end, not yours. Try later.</td></tr>
+        <tr><td>Missing <code>ZX12_API_KEY</code></td><td>Rerun the step 3 block, then reopen Codex.</td></tr>
+        <tr><td><code>codex: command not found</code></td><td>Open a new terminal window. If it persists, rerun the install step.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h3>Going back to your old setup</h3>
+      <p>In the <code>.codex</code> folder, replace <code>config.toml</code> with whichever backup you want. On Mac and Linux:</p>
+      <div class="blk"><pre>ls ~/.codex/config.toml.backup.*
+cp ~/.codex/config.toml.backup.1732215000 ~/.codex/config.toml</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small">Swap the timestamp for one your <code>ls</code> actually printed. Restart Codex afterwards.</p>
+    </div>
+
+    <h2 class="sect">Good to know</h2>
+    <ul class="plain">
+      <li><b>Keep approvals on.</b> A relay can return a command you didn’t ask for. The approval prompt is the only place you get to look at it before it runs.</li>
+      <li><b>The key lives in your shell profile.</b> That’s convenient and it’s also why you never paste it into a chat — it’s in plain text in <code>~/.zshrc</code> or <code>~/.bashrc</code>.</li>
+      <li><b>Windows hides it better.</b> The PowerShell block stores the key as a user environment variable rather than writing it into a profile file.</li>
+      <li><b>Astra isn’t an OpenAI model.</b> Nothing you can check on your side proves what answers; judge it by output, and don’t put it in front of anything that matters.</li>
+    </ul>
+
+    <div class="nextguide">
+      <span class="ng-label">Also read</span>
+      <a href="gpt-in-codex.html">Guide 01 — the same idea through OmniAI, with the thinking slider →</a>
+    </div>
+
+    <footer>
+      <span>UncensoredResources, Guide 05. Steps checked against the official Codex config reference, December 2026.</span>
+      <span>Open source · MIT</span>
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

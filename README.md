@@ -10,6 +10,7 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 | 02 | `free-milk.html` | **FreeMilk** — the free coding agent: what it's for, how the daily allowance works, where to download it. Uses the app's real herd artwork in a soft cloud card. |
 | 03 | `runcomputer.html` | **Runcomputer** — 75 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
 | 04 | `openbot.html` | **OpenBot** — a team of named AI agents on your computer, driving the plans you already pay for. Free for personal use. |
+| 05 | `12zx.html` | **GPT 6.3 Astra via 12ZX** — a third-party relay for Codex, with the exact setup block per system and the caveats that come with it. |
 
 ## Structure
 
@@ -20,6 +21,7 @@ gpt-in-codex.html  guide 01
 free-milk.html      guide 02
 runcomputer.html    guide 03
 openbot.html        guide 04
+12zx.html           guide 05
 styles.css          all styling, shared by every page
 app.js              shared behaviour, loaded by every page
 assets/             the real FreeMilk app icon
@@ -30,13 +32,14 @@ assets/agents/      agent marks for Guide 04 (Cursor, Cline, OpenCode, Ollama, L
 assets/freemilk/    FreeMilk's herd artwork
 assets/openbot.svg  OpenBot's own icon
 assets/runcomputer.svg  Runcomputer's own logo
+assets/12zx.webp    12ZX's own wordmark (white card, so it reads in both themes)
 ```
 
 `index.html` is the only entry point visitors need; the other pages are linked from the cards.
 
 ## What the site does
 
-- **OS switcher** (guide 01): Mac / Windows / Linux shows only the commands for your system, and rewrites `Cmd` → `Ctrl` and the home-folder path.
+- **OS switcher** (guides 01 and 05): Mac / Windows / Linux shows only the commands for your system, and rewrites `Cmd` → `Ctrl` and the home-folder path.
 - **Fill-in box** for username and API key, injected into every code block live. Nothing leaves the tab — no network calls, no storage of those values.
 - **Copy buttons** on every command.
 - **Redaction bars** on the headlines, lifted on load.

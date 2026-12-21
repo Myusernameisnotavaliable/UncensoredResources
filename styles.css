@@ -411,8 +411,10 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 .bub code{background:rgba(255,255,255,.08);border-radius:4px;padding:1px 4px;font-size:.88em}
 .bub--me{align-self:flex-end;background:#2a3346;border-color:rgba(255,255,255,.1);color:#eef2fa}
 .bub--ok{color:#9fe9c1}
-.step{font:400 10.5px/1 "JetBrains Mono",monospace;color:#6f7b90;display:flex;align-items:center;gap:7px;margin:2px 0}
-.step::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.07)}
+/* the "1 step · 1s" divider inside the app mockups — scoped so it cannot
+   restyle the guides' numbered .step blocks */
+.appwin .step{font:400 10.5px/1 "JetBrains Mono",monospace;color:#6f7b90;display:flex;align-items:center;gap:7px;margin:2px 0}
+.appwin .step::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.07)}
 .files{display:flex;gap:9px;flex-wrap:wrap}
 .file{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.04);min-width:0}
 .file-ic{width:20px;height:20px;border-radius:5px;background:rgba(157,176,255,.18);display:grid;place-items:center;flex:0 0 auto}
@@ -463,3 +465,15 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 .resp{margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:11px}
 .resp-head{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#5f6a7d;margin-bottom:7px}
 .resp pre{margin:0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 13px;font:400 11px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#c6d0e4;overflow-x:auto}
+
+/* ---------- 12ZX guide ---------- */
+.logo-chip-12zx{display:grid;place-items:center;background:#fff;border:1px solid rgba(255,255,255,.14);padding:0 10px;border-radius:12px;width:auto;min-width:96px;height:52px;box-shadow:0 16px 34px -14px rgba(0,0,0,.9)}
+.logo-chip-12zx img{display:block;width:80px;height:auto}
+.hero-app .btn--zx{background:#222a39}
+.hero-app .btn--zx:hover{background:#2f3a4e;filter:none}
+/* the config window in the hero has no traffic-light title bar padding clash */
+.hero-app .win{margin-top:16px}
+
+/* the 12ZX wordmark on a card thumbnail, on its own white tile */
+.thumb-logo{position:relative;display:grid;place-items:center;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 16px 34px -14px rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.1)}
+.thumb-logo img{display:block;width:118px;height:auto}
