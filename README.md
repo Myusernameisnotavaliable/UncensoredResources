@@ -55,14 +55,16 @@ theme.js            applies the saved theme before first paint
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`). A tiny inline script in `<head>` applies the saved theme before first paint, so there is no white flash, and the page keeps following the system until you choose.
 - **TOS notice** — a liquid-glass card over the page on first visit, remembered in `localStorage` under `ur-terms-ok` (bump `TERMS_VERSION` in `app.js` to ask again). "Read the full terms" fetches `terms.html` and expands the text inside the same card — nobody has to accept to read. Built by script, so a visitor with JavaScript off is not blocked, and the terms page itself never shows it.
 - **Site mark** — a redaction block crossed by a slash, used in the header and as the favicon. `assets/logo.svg` is the editable source.
-- **First-visit splash** on the home page — a phone frame with the provider marks
-  orbiting inside it and one line of copy ("The best free AI tools"); the spin slows to
-  a stop and leaves you on the page. Reference: Open UI 096, Apple's HomeView showcase.
+- **First-visit splash** on the home page — a real iPhone frame with the provider marks
+  flipping through its screen full-bleed, one after another, then the line "The best
+  free AI tools", then the page. Reference: the intro clip in `assets/` and Open UI 096.
+  The frame is `assets/iphone-frame.png` (1432 × 2902, iPhone 12 Pro Max in silver) from
+  ScreenFramer under the MIT licence — see `assets/iphone-frame.LICENSE.txt`; the screen
+  area is the image's transparent region, so the picture sits on top of the screen.
   Shown once per browser, like the terms notice: remembered in `localStorage` under
-  `ur-splash-seen` (bump `SPLASH_VERSION` in `app.js` to ask again), and skipped on
-  reduced motion, with a hash in the URL, or with JavaScript off. Built by script, so
-  with no script the page is just the page. The marks are the colour SVGs from
-  `assets/vendors/`, drawn from the repo, not fetched.
+  `ur-splash-seen` (bump `VERSION` in the splash block of `app.js` to ask again), and
+  skipped on reduced motion, with a hash in the URL, or with JavaScript off. The marks
+  are the colour SVGs in `assets/vendors/`, from the repo, not fetched.
 - **Guide 02's herd card**: FreeMilk's official herd artwork (a Holstein, bison, Angus and Jersey) on a soft white cloud wash, inside the normal site design.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.
 

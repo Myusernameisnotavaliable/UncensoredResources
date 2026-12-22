@@ -186,42 +186,39 @@ footer span:last-child{font:500 12.5px/1.5 "JetBrains Mono",monospace;letter-spa
 @media(max-width:600px){.navlink--hide{display:none}}
 
 /* ---------- first-visit splash ----------
-   A phone frame with the provider marks orbiting inside it and one line of copy,
-   which slows to a stop and leaves you on the page. Shown once per browser, like
-   the terms notice. Built by script, so with no script the page is just the page. */
+   A real iPhone frame — the MIT-licensed iPhone 12 Pro Max from
+   fredyshox/ScreenFramer, assets/iphone-frame.png (1432 x 2902) — with the
+   provider marks flipping through its screen, one line of copy, then the page.
+   Shown once per browser, like the terms notice. Built by script, so with no
+   script the page is just the page. */
 .splash{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:24px;
   background:radial-gradient(130% 90% at 50% 0%,#0d1322 0%,#000 62%);
-  opacity:1;transition:opacity .32s ease}
+  opacity:1;transition:opacity .4s ease}
 .splash.is-out{opacity:0}
 body.splash-open{overflow:hidden}
-.phone{position:relative;width:min(78vw,286px);aspect-ratio:9/19.2;border-radius:46px;padding:7px;
-  background:linear-gradient(155deg,#3b4252 0%,#0c1017 20%,#04060a 62%,#2a313d 100%);
-  box-shadow:0 0 0 1px rgba(255,255,255,.1),0 36px 70px -28px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.08);
-  animation:phone-in .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes phone-in{from{opacity:0;transform:translateY(14px) scale(.94)}}
-.phone-screen{position:relative;height:100%;border-radius:39px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-  background:radial-gradient(120% 66% at 50% 0%,#16203a 0%,#05070d 68%)}
-.phone-screen::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:16px 16px;opacity:.75;
-  -webkit-mask-image:radial-gradient(85% 60% at 50% 34%,#000 6%,transparent 74%);
-  mask-image:radial-gradient(85% 60% at 50% 34%,#000 6%,transparent 74%)}
-.phone-notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:78px;height:22px;border-radius:14px;background:#04060a;z-index:3;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.ring{position:relative;width:84%;aspect-ratio:1;flex:0 0 auto;will-change:transform}
-.orb{position:absolute;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 8px 18px -10px rgba(0,0,0,.95);will-change:transform}
-.orb img{width:23px;height:23px;display:block}
-.splash-title{position:relative;margin:0;padding:0 22px;text-align:center;text-wrap:balance;
-  font-size:clamp(19px,5.4vw,23px);line-height:1.16;letter-spacing:-.03em;font-weight:800;color:#f3f2ed;
-  animation:splash-title .7s cubic-bezier(.2,.8,.2,1) .2s both}
-.splash-title span{color:#5b9bff}
-@keyframes splash-title{from{opacity:0;transform:translateY(10px)}}
+.phone{position:relative;width:min(78vw,286px);aspect-ratio:1432/2902;
+  filter:drop-shadow(0 30px 54px rgba(0,0,0,.8));
+  animation:phone-in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes phone-in{from{opacity:0;transform:translateY(16px) scale(.94)}}
+/* the picture sits on top; its screen area is transparent, so the screen shows through */
+.phone-shot{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+.phone-screen{position:absolute;left:5.17%;top:5.44%;width:89.67%;height:92.42%;z-index:1;overflow:hidden;
+  border-radius:12%/5.7%;display:grid;place-items:center;perspective:900px;
+  background:radial-gradient(120% 70% at 50% 0%,#17223c 0%,#05070d 68%)}
+.reel{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  opacity:0;transform-style:preserve-3d;will-change:transform,opacity}
+.slide img{width:74%;height:auto;display:block;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55))}
+.slide span{font:500 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,242,237,.64)}
+.splash-title{position:absolute;inset:0;margin:0;padding:0 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;text-wrap:balance;opacity:0;will-change:transform,opacity;
+  font-size:clamp(25px,7.2vw,31px);line-height:1.06;letter-spacing:-.035em;font-weight:800;color:#f3f2ed}
+.splash-title span{display:block;color:#5b9bff}
 .splash-skip{position:absolute;right:22px;bottom:22px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
   color:rgba(243,242,237,.82);font:500 12.5px/1 inherit;letter-spacing:-.005em;padding:10px 15px;border-radius:999px;cursor:pointer;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:color .16s,border-color .16s}
 .splash-skip:hover{color:#fff;border-color:rgba(255,255,255,.4)}
-@media (prefers-reduced-motion:reduce){.phone,.splash-title{animation:none}}
+@media (prefers-reduced-motion:reduce){.phone{animation:none}}
 
 /* ---------- home ---------- */
 .home-hero{padding:76px 24px 0}

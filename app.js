@@ -105,19 +105,21 @@
 })();
 
 /* ---------- first-visit splash ----------
-   A phone frame with the provider marks orbiting inside it and one line of copy;
-   the spin slows to a stop and leaves you on the page. Shown once per browser,
-   like the terms notice — bump SPLASH_VERSION to ask everyone again. Built here,
-   so with no script the page is simply the page, and it runs before the notice
-   (which waits for ur-splash-done). */
+   A real iPhone frame — the MIT-licensed iPhone 12 Pro Max from
+   fredyshox/ScreenFramer, assets/iphone-frame.png (1432 x 2902) — with the
+   provider marks flipping through its screen full-bleed, one line of copy, then
+   the page. Shown once per browser, like the terms notice: bump VERSION to ask
+   everyone again. Built here, so with no script the page is simply the page,
+   and it runs before the notice (which waits for ur-splash-done). */
 (function () {
   'use strict';
 
   var VERSION = '1';
   var KEY = 'ur-splash-seen';
-  var HOLD = 3800;                /* about the length of the reference clip */
-  var TURNS = 3;
-  /* the colour marks, straight from the repo: vector, brand colours, no relays */
+  var PER = 760;                 /* ms per mark — slower than the first pass */
+  var OUTRO = 1500;               /* the line of copy at the end */
+  var STEP = 190;                 /* how long a mark takes to turn in or out */
+  /* the colour marks, straight from the repo: vector, brand colours */
   var MARKS = [
     ['assets/vendors/openai.svg', 'OpenAI'],
     ['assets/vendors/anthropic.svg', 'Anthropic'],
@@ -138,6 +140,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
 
   var lastFocus = document.activeElement;
+  var total = MARKS.length * PER + OUTRO;
 
   var wrap = document.createElement('div');
   wrap.className = 'splash';
@@ -151,22 +154,23 @@
   var screen = document.createElement('div');
   screen.className = 'phone-screen';
 
-  var ring = document.createElement('div');
-  ring.className = 'ring';
-  ring.setAttribute('aria-hidden', 'true');
+  var reel = document.createElement('div');
+  reel.className = 'reel';
+  reel.setAttribute('aria-hidden', 'true');
 
-  var orbs = MARKS.map(function (m) {
-    var o = document.createElement('span');
-    o.className = 'orb';
+  var slides = MARKS.map(function (m) {
+    var s = document.createElement('div');
+    s.className = 'slide';
     var img = document.createElement('img');
     img.src = m[0];
     img.alt = '';
-    img.width = 23;
-    img.height = 23;
     img.decoding = 'async';
-    o.appendChild(img);
-    ring.appendChild(o);
-    return o;
+    var cap = document.createElement('span');
+    cap.textContent = m[1];
+    s.appendChild(img);
+    s.appendChild(cap);
+    reel.appendChild(s);
+    return s;
   });
 
   var title = document.createElement('p');
@@ -176,48 +180,72 @@
   accent.textContent = 'AI tools';
   title.appendChild(accent);
 
-  var notch = document.createElement('span');
-  notch.className = 'phone-notch';
+  /* the picture of the phone sits on top of the screen, like a real one */
+  var frame = document.createElement('img');
+  frame.className = 'phone-shot';
+  frame.src = 'assets/iphone-frame.png';
+  frame.alt = '';
+  frame.width = 1432;
+  frame.height = 2902;
+  frame.decoding = 'async';
 
   var skip = document.createElement('button');
   skip.type = 'button';
   skip.className = 'splash-skip';
   skip.textContent = 'Skip';
 
-  screen.appendChild(ring);
+  screen.appendChild(reel);
   screen.appendChild(title);
   phone.appendChild(screen);
-  phone.appendChild(notch);
+  phone.appendChild(frame);
   wrap.appendChild(phone);
   wrap.appendChild(skip);
   document.body.appendChild(wrap);
   document.body.classList.add('splash-open');
 
-  /* where each mark sits on the ring — measured, so a resize keeps it even */
-  function place() {
-    var size = orbs[0].offsetWidth || 40;
-    var w = ring.clientWidth, h = ring.clientHeight;
-    var radius = Math.max(0, Math.min(w, h) / 2 - size / 2);
-    orbs.forEach(function (o, i) {
-      var a = (i / orbs.length) * Math.PI * 2 - Math.PI / 2;
-      o.style.left = Math.round(w / 2 + Math.cos(a) * radius - size / 2) + 'px';
-      o.style.top = Math.round(h / 2 + Math.sin(a) * radius - size / 2) + 'px';
-    });
+  var raf = 0, t0 = 0, elapsed = 0, done = false, started = false;
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  /* one mark at a time, full-bleed in the screen: turns in from the left,
+     holds, turns out to the right. The line of copy comes after the last. */
+  function draw(t) {
+    for (var j = 0; j < slides.length; j++) {
+      var dt = t - j * PER;
+      var s = slides[j];
+      if (dt < 0 || dt > PER) { s.style.opacity = 0; continue; }
+      if (dt < STEP) {
+        var a = ease(dt / STEP);
+        s.style.opacity = a;
+        s.style.transform = 'rotateY(' + (-62 * (1 - a)) + 'deg) scale(' + (0.86 + 0.14 * a) + ')';
+      } else if (dt > PER - STEP) {
+        var b = ease((dt - (PER - STEP)) / STEP);
+        s.style.opacity = 1 - b;
+        s.style.transform = 'rotateY(' + (62 * b) + 'deg) scale(' + (1 - 0.08 * b) + ')';
+      } else {
+        s.style.opacity = 1;
+        s.style.transform = '';
+      }
+    }
+    var base = slides.length * PER;
+    if (t < base) {
+      title.style.opacity = 0;
+      title.style.transform = 'scale(.94)';
+    } else {
+      var a2 = ease(clamp01((t - base) / 520));
+      title.style.opacity = a2;
+      title.style.transform = 'scale(' + (0.94 + 0.06 * a2) + ')';
+    }
   }
 
-  var raf = 0, t0 = 0, elapsed = 0, done = false;
-
-  function spin(now) {
+  function tick(now) {
     if (done) { return; }
     if (!t0) { t0 = now - elapsed; }
     elapsed = now - t0;
-    var t = Math.min(1, elapsed / HOLD);
-    /* quick off the mark, easing to a dead stop — the clip ends on a still frame */
-    var deg = 360 * TURNS * (1 - Math.pow(1 - t, 2));
-    ring.style.transform = 'rotate(' + deg + 'deg)';
-    orbs.forEach(function (o) { o.style.transform = 'rotate(' + (-deg) + 'deg)'; });
-    if (t >= 1) { finish(); return; }
-    raf = window.requestAnimationFrame(spin);
+    if (elapsed >= total) { draw(total); finish(); return; }
+    draw(elapsed);
+    raf = window.requestAnimationFrame(tick);
   }
 
   function finish() {
@@ -225,13 +253,12 @@
     done = true;
     window.cancelAnimationFrame(raf);
     document.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', place);
     try { localStorage.setItem(KEY, VERSION); } catch (e) {}
     wrap.classList.add('is-out');
     document.body.classList.remove('splash-open');
     window.setTimeout(function () {
       if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); }
-    }, 340);
+    }, 420);
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) { lastFocus.focus(); }
     document.dispatchEvent(new Event('ur-splash-done'));
   }
@@ -241,17 +268,30 @@
     if (e.key === 'Tab') { e.preventDefault(); skip.focus(); }
   }
 
+  function begin() {
+    if (started || done) { return; }
+    started = true;
+    raf = window.requestAnimationFrame(tick);
+  }
+
   skip.addEventListener('click', finish);
   document.addEventListener('keydown', onKey);
-  window.addEventListener('resize', place);
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { window.cancelAnimationFrame(raf); raf = 0; }
-    else if (!done && !raf) { t0 = 0; raf = window.requestAnimationFrame(spin); }
+    else if (started && !done && !raf) { t0 = 0; raf = window.requestAnimationFrame(tick); }
   });
 
-  place();
+  draw(0);
   skip.focus();
-  raf = window.requestAnimationFrame(spin);
+  /* start once the phone picture is decoded, so it never flashes in bare */
+  if (frame.decode) {
+    frame.decode().then(begin, begin);
+    window.setTimeout(begin, 900);
+  } else {
+    frame.addEventListener('load', begin);
+    frame.addEventListener('error', begin);
+    window.setTimeout(begin, 900);
+  }
 })();
 
 /* ---------- TOS notice on first visit ----------
