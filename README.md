@@ -11,6 +11,7 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 | 03 | `runcomputer.html` | **Runcomputer** — 75 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
 | 04 | `openbot.html` | **OpenBot** — a team of named AI agents on your computer, driving the plans you already pay for. Free for personal use. |
 | 05 | `12zx.html` | **GPT 6.3 Astra via 12ZX** — a third-party relay for Codex, with the exact setup block per system and the caveats that come with it. |
+| 06 | `xingchi.html` | **Opus in Claude Code via xingchi** — macOS, key kept in the terminal only, with the model-list check and the error table. |
 
 ## Structure
 
@@ -22,8 +23,10 @@ free-milk.html      guide 02
 runcomputer.html    guide 03
 openbot.html        guide 04
 12zx.html           guide 05
+xingchi.html        guide 06
 styles.css          all styling, shared by every page
 app.js              shared behaviour, loaded by every page
+_headers            security headers, applied by Cloudflare Pages
 assets/             the real FreeMilk app icon
 assets/logo.svg     the site mark: a redaction block with a slash through it
 assets/models/      provider marks (Z.ai, DeepSeek, OpenAI, Anthropic, Moonshot)
@@ -33,6 +36,11 @@ assets/freemilk/    FreeMilk's herd artwork
 assets/openbot.svg  OpenBot's own icon
 assets/runcomputer.svg  Runcomputer's own logo
 assets/12zx.webp    12ZX's own wordmark (white card, so it reads in both themes)
+assets/omniai.svg   OmniAI's panel mark (Guide 01)
+assets/xingchi.svg  xingchi's panel mark (Guide 06)
+assets/logo-512.png raster copy of the site mark
+assets/reddit-banner*.png  community banners, 1920x384 and 1600x480
+theme.js            applies the saved theme before first paint
 ```
 
 `index.html` is the only entry point visitors need; the other pages are linked from the cards.
@@ -48,6 +56,36 @@ assets/12zx.webp    12ZX's own wordmark (white card, so it reads in both themes)
 - **Guide 02's herd card**: FreeMilk's official herd artwork (a Holstein, bison, Angus and Jersey) on a soft white cloud wash, inside the normal site design.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.
 
+
+## Shipping it safely
+
+This is a static site: no server, no database, no logins, so most of a security
+checklist is a non-applicable question. What does apply is kept here so it stays true.
+
+- **Secrets.** There are none, and there is nowhere to put one: the site has no
+  server-side code. API keys are typed by the reader into their own terminal
+  (guides 05 and 06) or into a field that never leaves the tab (guide 01).
+  `.gitignore` refuses `.env`, `.env.*` (except `.env.example`), `*.pem` and `*.p12`.
+  If a key ever lands in a page or a commit, replace the key — deleting the line is not enough.
+- **HTTPS.** Cloudflare Pages serves HTTPS and redirects HTTP by default; the CSP
+  carries `upgrade-insecure-requests` as a second belt.
+- **Headers** live in `_headers`, applied to every path:
+  HSTS (one year, subdomains), `X-Content-Type-Options: nosniff`,
+  `Referrer-Policy`, `X-Frame-Options: DENY`, a `Permissions-Policy` that switches
+  off the device APIs this site never uses, and a CSP with
+  `frame-ancestors 'none'`, `form-action 'none'` and `object-src 'none'`.
+- **The CSP has no `'unsafe-inline'` for scripts.** That is why the theme bootstrap
+  is `theme.js` and not an inline `&lt;script&gt;` — inline styles are still allowed,
+  because the pages use `style` attributes for the logo masks and redaction delays.
+- **Nothing to audit.** No `package.json`, no dependencies, no build step. Nothing
+  third-party runs on the page; the only outside requests are Google Fonts.
+- **Accounts.** Two-factor belongs on the GitHub account and the Cloudflare account;
+  both are outside this repository and cannot be set from it.
+- **Backups.** The repository is the backup. `git restore` is only for discarding
+  uncommitted work, so treat a clone on another machine as the real safety net.
+- **Errors.** Nothing renders a stack trace: pages are static, and `app.js` wraps
+  `localStorage` in `try/catch` so private browsing cannot break the theme.
+- **Personal data.** None collected — no analytics, no cookies, no forms.
 
 ## Run it locally
 
