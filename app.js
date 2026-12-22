@@ -335,3 +335,136 @@
     if (isLocked(a)) { a.setAttribute('aria-disabled', 'true'); }
   });
 })();
+
+
+/* ---------- home intro ----------
+   Reference: Open UI 096, Apple's HomeView showcase — one tile fills the frame
+   and scrolling scrubs it down into a grid while the rest arrive around it.
+   Original here: the tile is the site's own mark and the grid is the provider
+   marks the guides cover. The finished grid is the resting state, so no script,
+   reduced motion, a skip or a landing with a hash all leave a readable page.
+
+   One number drives it, p (0 at the top of the section, 1 at the end of it),
+   taken straight from the scroll position. Nothing runs on a timer, so scrolling
+   back up plays it in reverse and stopping is just not scrolling. */
+(function () {
+  'use strict';
+
+  var sec = document.getElementById('intro');
+  if (!sec) { return; }
+
+  var stage = sec.querySelector('.intro-stage');
+  var deck = sec.querySelector('.intro-deck');
+  var tiles = [].slice.call(deck.querySelectorAll('.itile'));
+  var lead = deck.querySelector('.itile--lead');
+  var hint = sec.querySelector('.intro-hint');
+  var skip = sec.querySelector('.intro-skip');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  var geo = null, raf = 0, on = false;
+
+  function still() { return !!(mq && mq.matches); }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }   /* decelerate: quick out, soft stop */
+
+  /* where each tile sits in the grid, and how big the lead has to be to stand
+     in for the whole frame at p = 0 */
+  function measure() {
+    /* the sticky stage has to sit under the header, not behind it */
+    var head = document.querySelector('.top');
+    sec.style.setProperty('--head', (head ? head.offsetHeight : 0) + 'px');
+    var size = lead.offsetWidth || 1;
+    var target = Math.min(window.innerWidth * 0.84, window.innerHeight * 0.74);
+    var cx = deck.clientWidth / 2, cy = deck.clientHeight / 2;
+    geo = { s0: target / size, rest: [] };
+    tiles.forEach(function (t, i) {
+      if (t === lead) { return; }
+      geo.rest.push({
+        el: t,
+        dx: (cx - (t.offsetLeft + t.offsetWidth / 2)) * 0.34,
+        dy: (cy - (t.offsetTop + t.offsetHeight / 2)) * 0.34,
+        at: 0.4 + i * 0.018            /* a small sweep rather than all at once */
+      });
+    });
+  }
+
+  function draw(p) {
+    if (lead) {
+      var a = ease(clamp01(p / 0.68));
+      lead.style.transform = a >= 1 ? '' : 'scale(' + (geo.s0 + (1 - geo.s0) * a) + ')';
+    }
+    geo.rest.forEach(function (t) {
+      var a = ease(clamp01((p - t.at) / 0.42));
+      if (a >= 1) { t.el.style.opacity = ''; t.el.style.transform = ''; return; }
+      t.el.style.opacity = a;
+      t.el.style.transform = 'translate(' + (t.dx * (1 - a)) + 'px,' + (t.dy * (1 - a)) + 'px) scale(' + (0.8 + 0.2 * a) + ')';
+    });
+    if (hint) { hint.style.opacity = 1 - clamp01(p / 0.12); }
+  }
+
+  function update() {
+    if (!on || !geo) { return; }
+    var r = sec.getBoundingClientRect();
+    var room = sec.offsetHeight - stage.offsetHeight;      /* the scroll spent pinned */
+    draw(clamp01(room > 0 ? -r.top / room : 1));
+  }
+
+  function onScroll() {
+    if (raf) { return; }
+    raf = window.requestAnimationFrame(function () { raf = 0; update(); });
+  }
+
+  function onResize() {
+    if (!on) { return; }
+    measure();
+    update();
+  }
+
+  /* jump past the intro altogether — also what Escape does while it's on screen */
+  function leave() {
+    var y = sec.getBoundingClientRect().top + window.pageYOffset + sec.offsetHeight;
+    if (!still() && window.scrollTo) {
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); return; } catch (e) {}
+    }
+    window.scrollTo(0, y);
+  }
+
+  function start() {
+    if (on || still()) { return; }
+    on = true;
+    sec.classList.add('intro--live');
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    update();
+  }
+
+  function stop() {
+    on = false;
+    sec.classList.remove('intro--live');
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
+    tiles.forEach(function (t) { t.style.transform = ''; t.style.opacity = ''; });
+    if (lead) { lead.style.transform = ''; }
+    if (hint) { hint.style.opacity = ''; }
+    geo = null;
+  }
+
+  if (skip) { skip.addEventListener('click', leave); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !on) { return; }
+    if (document.body.classList.contains('tos-open')) { return; }
+    var r = sec.getBoundingClientRect();
+    if (r.top <= 0 && r.bottom >= window.innerHeight) { leave(); }
+  });
+
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function () { if (still()) { stop(); } else { start(); } });
+  }
+  /* back/forward cache: the page returns as it was, so measure again */
+  window.addEventListener('pageshow', function () { if (on) { measure(); update(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { update(); } });
+
+  start();
+})();
