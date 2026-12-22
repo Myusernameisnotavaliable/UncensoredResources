@@ -74,7 +74,7 @@ main{position:relative;z-index:1}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--acc)}
 h1{font-size:clamp(43px,8.6vw,82px);line-height:.96;letter-spacing:-.042em;font-weight:800;margin:0 0 22px;text-wrap:balance}
 .redact{position:relative;display:inline-block;color:var(--acc)}
-.redact::after{content:"";position:absolute;inset:.06em -.06em .03em -.06em;background:var(--mark);transform-origin:right;animation:lift .95s cubic-bezier(.76,0,.24,1) forwards;animation-delay:var(--d,.45s)}
+.redact::after{content:"";position:absolute;top:-.1em;bottom:-.14em;left:-.04em;right:-.04em;background:var(--mark);border-radius:1px;transform-origin:right;animation:lift .7s cubic-bezier(.76,0,.24,1) forwards;animation-delay:var(--d,.3s)}
 @keyframes lift{to{transform:scaleX(0)}}
 .lede{font-size:20px;line-height:1.55;color:var(--ink2);max-width:31em;margin:0 0 30px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 12.5px/1 "JetBrains Mono",monospace;letter-spacing:.05em;color:var(--ink2);margin:0 0 34px;padding:0;list-style:none}
