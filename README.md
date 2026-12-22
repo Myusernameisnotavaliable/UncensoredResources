@@ -53,7 +53,7 @@ theme.js            applies the saved theme before first paint
 - **Copy buttons** on every command.
 - **Redaction bars** on the headlines, lifted on load.
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`). A tiny inline script in `<head>` applies the saved theme before first paint, so there is no white flash, and the page keeps following the system until you choose.
-- **Terms notice** — shown once to a first-time visitor, remembered in `localStorage` under `ur-terms-ok` (bump `TERMS_VERSION` in `app.js` to ask again). Built by script, so a visitor with JavaScript off is not blocked from reading.
+- **TOS notice** — a liquid-glass card over the page on first visit, remembered in `localStorage` under `ur-terms-ok` (bump `TERMS_VERSION` in `app.js` to ask again). "Read the full terms" fetches `terms.html` and expands the text inside the same card — nobody has to accept to read. Built by script, so a visitor with JavaScript off is not blocked, and the terms page itself never shows it.
 - **Site mark** — a redaction block crossed by a slash, used in the header and as the favicon. `assets/logo.svg` is the editable source.
 - **Guide 02's herd card**: FreeMilk's official herd artwork (a Holstein, bison, Angus and Jersey) on a soft white cloud wash, inside the normal site design.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.

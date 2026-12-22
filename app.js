@@ -104,15 +104,18 @@
   });
 })();
 
-/* ---------- first-visit terms notice ----------
-   Shown once, remembered per browser. Built only when the visitor has not
-   accepted the current version, so nobody with JavaScript off is blocked from
-   reading the page. Bump TERMS_VERSION to ask everyone again. */
+/* ---------- TOS notice on first visit ----------
+   Shown once per browser. "Read the full terms" pulls the real text from
+   terms.html into the same card instead of navigating, so nobody has to
+   accept anything before they can read it. Bump TERMS_VERSION to ask again. */
 (function () {
   'use strict';
   var TERMS_VERSION = '1';
   var KEY = 'ur-terms-ok';
   var SESSION = 'ur-terms-session';
+
+  /* the terms page itself never gets the notice */
+  if (/\/terms\.html$/.test(location.pathname)) { return; }
 
   var accepted = null, quiet = null;
   try { accepted = localStorage.getItem(KEY); } catch (e) {}
@@ -133,13 +136,13 @@
   card.className = 'tos-card';
 
   var tag = document.createElement('p');
-  tag.className = 'tag';
-  tag.textContent = 'Before you read';
+  tag.className = 'tos-tag';
+  tag.textContent = 'TOS';
 
   var h = document.createElement('h2');
   h.id = 'tos-title';
   h.className = 'tos-title';
-  h.textContent = 'You use this at your own risk.';
+  h.textContent = 'Use at your own risk.';
 
   var body = document.createElement('p');
   body.id = 'tos-body';
@@ -150,6 +153,11 @@
   small.className = 'tos-note';
   small.textContent = 'Nothing here is legal or financial advice.';
 
+  var more = document.createElement('div');
+  more.className = 'tos-more';
+  more.hidden = true;
+  more.setAttribute('tabindex', '-1');
+
   var actions = document.createElement('div');
   actions.className = 'tos-actions';
 
@@ -158,10 +166,14 @@
   agree.className = 'tos-agree';
   agree.textContent = 'I understand';
 
-  var read = document.createElement('a');
+  var read = document.createElement('button');
+  read.type = 'button';
   read.className = 'tos-link';
-  read.href = 'terms.html';
+  read.setAttribute('aria-expanded', 'false');
+  read.setAttribute('aria-controls', 'tos-more');
   read.textContent = 'Read the full terms';
+
+  more.id = 'tos-more';
 
   actions.appendChild(agree);
   actions.appendChild(read);
@@ -170,6 +182,7 @@
   card.appendChild(h);
   card.appendChild(body);
   card.appendChild(small);
+  card.appendChild(more);
   card.appendChild(actions);
   wrap.appendChild(card);
   document.body.appendChild(wrap);
@@ -190,10 +203,64 @@
 
   agree.addEventListener('click', function () { close(true); });
 
+  /* pull the long form in from terms.html, once */
+  function expand() {
+    if (more.getAttribute('data-loaded') === '1') {
+      more.hidden = false;
+      card.classList.add('is-expanded');
+      read.textContent = 'Show less';
+      read.setAttribute('aria-expanded', 'true');
+      more.focus();
+      return;
+    }
+    read.disabled = true;
+    read.textContent = 'Loading\u2026';
+
+    fetch('terms.html', { credentials: 'same-origin' })
+      .then(function (r) {
+        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        return r.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var sections = doc.querySelectorAll('main > section');
+        var source = sections.length ? sections[sections.length - 1] : null;
+        if (!source) { throw new Error('no content'); }
+        source.querySelectorAll('.nextguide, footer').forEach(function (n) { n.remove(); });
+        var holder = document.createElement('div');
+        holder.className = 'tos-doc';
+        while (source.firstChild) { holder.appendChild(source.firstChild); }
+        more.appendChild(holder);
+        more.setAttribute('data-loaded', '1');
+        more.hidden = false;
+        card.classList.add('is-expanded');
+        read.disabled = false;
+        read.textContent = 'Show less';
+        read.setAttribute('aria-expanded', 'true');
+        more.focus();
+      })
+      .catch(function () {
+        /* if the fetch is blocked, fall back to the normal link */
+        read.disabled = false;
+        read.textContent = 'Read the full terms';
+        window.location.href = 'terms.html';
+      });
+  }
+
+  read.addEventListener('click', function () {
+    if (read.getAttribute('aria-expanded') === 'true') {
+      more.hidden = true;
+      card.classList.remove('is-expanded');
+      read.textContent = 'Read the full terms';
+      read.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    expand();
+  });
+
   wrap.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { close(false); return; }
     if (e.key !== 'Tab') { return; }
-    /* keep focus inside the notice while it is up */
     var f = wrap.querySelectorAll('button, a[href]');
     if (!f.length) { return; }
     var first = f[0], last = f[f.length - 1];
