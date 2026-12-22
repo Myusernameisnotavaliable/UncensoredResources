@@ -270,3 +270,68 @@
 
   window.setTimeout(function () { agree.focus(); }, 60);
 })();
+
+
+/* ---------- locked guides ----------
+   A locked guide stays on the page: the box shakes, a short toast says why, and
+   it fades after three seconds. The page itself still works for anyone who has
+   the URL — this only stops the click from leaving. */
+(function () {
+  'use strict';
+
+  var LOCKED = /(^|\/)gpt-in-codex\.html($|[?#])/;
+  var toast = null, timer = null;
+
+  function say(msg) {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.remove('is-on');
+    void toast.offsetWidth;          /* restart the entrance if it's already up */
+    toast.classList.add('is-on');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () { toast.classList.remove('is-on'); }, 3000);
+  }
+
+  function shake(el) {
+    el.classList.remove('is-shaking');
+    void el.offsetWidth;
+    el.classList.add('is-shaking');
+    window.setTimeout(function () { el.classList.remove('is-shaking'); }, 460);
+  }
+
+  /* the biggest thing that can take a transform: a card, else the nearest block */
+  function boxOf(link) {
+    var card = link.closest('.gcard, .card');
+    if (card) { return card; }
+    var el = link;
+    while (el && el !== document.body) {
+      if (window.getComputedStyle(el).display !== 'inline') { return el; }
+      el = el.parentElement;
+    }
+    return link;
+  }
+
+  function isLocked(a) {
+    return a.classList.contains('is-locked') || LOCKED.test(a.getAttribute('href') || '');
+  }
+
+  document.addEventListener('click', function (e) {
+    /* a modifier-click still opens the page, for whoever wants the long note */
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) { return; }
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link || !isLocked(link)) { return; }
+    e.preventDefault();
+    shake(boxOf(link));
+    say('This guide is unavailable right now.');
+  });
+
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    if (isLocked(a)) { a.setAttribute('aria-disabled', 'true'); }
+  });
+})();
