@@ -5,6 +5,7 @@
 <title>GPT 6.1 Sol in Codex — UncensoredResources</title>
 <meta name="description" content="Six steps, about ten minutes: connect the Codex app to an OmniAI API key to get GPT 6.1 Sol and a thinking-level slider. Mac, Windows and Linux.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -17,7 +18,7 @@
 <script src="theme.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="os-mac">
+<body class="os-mac is-locked">
 <a class="skip" href="#steps">Skip to the steps</a>
 
 <header class="top">
@@ -37,6 +38,27 @@
 </header>
 
 <main id="top">
+
+  <!-- To bring Guide 01 back: delete "hidden" above, delete the locked section
+       below it, and remove is-locked from <body>. -->
+  <section class="wrap" id="locked">
+    <div class="lockcard">
+      <span class="lockmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.2" rx="2.6"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <p class="eyebrow">Guide 01 · paused</p>
+      <h1>This guide is <span class="redact" style="--d:.3s">locked.</span></h1>
+      <p class="lede">OmniAI, the service this guide sets up, is having problems, so the steps would not work right now. Rather than leave you pasting commands that fail, it is off until things settle.</p>
+      <p class="small">Nothing is lost — the guide comes back as soon as OmniAI is reliable again.</p>
+      <ul class="toc" aria-label="Guides that still work">
+        <li><a href="12zx.html"><b>05</b>GPT 6.3 Astra via 12ZX</a></li>
+        <li><a href="xingchi.html"><b>06</b>Opus 5.5 via xingchi</a></li>
+        <li><a href="index.html"><b>←</b>All guides</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div id="guide-content" hidden>
   <section class="hero wrap">
     <a class="back" href="index.html">← All guides</a>
     <p class="eyebrow">Mac · Windows · Linux</p>
@@ -225,6 +247,7 @@ goals = true</pre><button class="cp" type="button">Copy</button></div>
       <span>Open source · MIT · <a href="terms.html">Terms &amp; disclaimer</a></span>
     </footer>
   </section>
+</div>
 </main>
 
 <script src="app.js"></script>
