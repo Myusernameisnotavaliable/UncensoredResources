@@ -2,27 +2,27 @@
   --bg:#f3f2ed; --ink:#10131a; --ink2:#3f57a6; --line:#dedbd3; --card:#fbfaf6;
   --acc:#2b41ff; --acc-ink:#ffffff; --acc-soft:#e9eaff;
   --code:#0e1119; --code-ink:#e7ebf4; --code-line:#232a38;
-  --user:#9db0ff; --key:#7fe0b4;
+  --user:#79b8ff; --key:#7fe0b4;
   --mark:#10131a; --dot:rgba(16,19,26,.12);
   --shadow:0 1px 2px rgba(16,19,26,.05), 0 18px 42px -30px rgba(16,19,26,.55);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#000000; --ink:#eaeef7; --ink2:#849bcc; --line:#1e2431; --card:#0a0b0e;
-    --acc:#8b9cff; --acc-ink:#000000; --acc-soft:#151a29;
+    --bg:#000000; --ink:#eaeef7; --ink2:#7ea2dc; --line:#1e2431; --card:#0a0b0e;
+    --acc:#5b9bff; --acc-ink:#000000; --acc-soft:#101d38;
     --code:#06070a; --code-ink:#e7ebf4; --code-line:#1b1f2a;
-    --user:#9db0ff; --key:#7fe0b4;
+    --user:#79b8ff; --key:#7fe0b4;
     --mark:#eaeef7; --dot:rgba(234,238,247,.1);
     --shadow:0 1px 2px rgba(0,0,0,.5), 0 26px 50px -32px rgba(0,0,0,1);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#000000; --ink:#eaeef7; --ink2:#849bcc; --line:#1e2431; --card:#0a0b0e;
-  --acc:#8b9cff; --acc-ink:#000000; --acc-soft:#151a29;
+  --bg:#000000; --ink:#eaeef7; --ink2:#7ea2dc; --line:#1e2431; --card:#0a0b0e;
+  --acc:#5b9bff; --acc-ink:#000000; --acc-soft:#101d38;
   --code:#06070a; --code-ink:#e7ebf4; --code-line:#1b1f2a;
-  --user:#9db0ff; --key:#7fe0b4;
+  --user:#79b8ff; --key:#7fe0b4;
   --mark:#eaeef7; --dot:rgba(234,238,247,.1);
   --shadow:0 1px 2px rgba(0,0,0,.5), 0 26px 50px -32px rgba(0,0,0,1);
   color-scheme:dark;
@@ -200,7 +200,7 @@ footer span:last-child{font:500 12.5px/1.5 "JetBrains Mono",monospace;letter-spa
 .gthumb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent 1px);background-size:14px 14px;opacity:.6}
 .term{position:relative;font:400 12.5px/1.75 "JetBrains Mono",ui-monospace,monospace;color:#a9b6d0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;max-width:88%;white-space:nowrap;overflow:hidden}
 .term .c-key{color:#7fe0b4}
-.term .c-str{color:#8b9cff}
+.term .c-str{color:#5b9bff}
 .thumb-icon{position:relative;width:82px;height:82px;border-radius:19px;box-shadow:0 16px 34px -14px rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.08)}
 .gbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
 .gkicker{font:500 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin:0}
@@ -340,7 +340,7 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 .term-win{font:400 11.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#c6d0e4}
 .term-win .p{color:#7fe0b4}
 .term-win .c{color:#6f7b90}
-.term-win .k{color:#9db0ff}
+.term-win .k{color:#79b8ff}
 
 /* codex-style settings rows */
 .setrow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font:400 11.5px/1.5 "JetBrains Mono",monospace}
@@ -420,8 +420,8 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 .appwin .step::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.07)}
 .files{display:flex;gap:9px;flex-wrap:wrap}
 .file{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.04);min-width:0}
-.file-ic{width:20px;height:20px;border-radius:5px;background:rgba(157,176,255,.18);display:grid;place-items:center;flex:0 0 auto}
-.file-ic::after{content:"";width:8px;height:10px;border:1.4px solid #9db0ff;border-radius:1.5px}
+.file-ic{width:20px;height:20px;border-radius:5px;background:rgba(121,184,255,.18);display:grid;place-items:center;flex:0 0 auto}
+.file-ic::after{content:"";width:8px;height:10px;border:1.4px solid #79b8ff;border-radius:1.5px}
 .file b{display:block;font:500 11.5px/1.3 "JetBrains Mono",monospace;color:#dfe6f3;white-space:nowrap}
 .file small{display:block;font:400 9.5px/1.3 "JetBrains Mono",monospace;color:#7d8798}
 .composer{display:flex;align-items:center;gap:9px;margin:0 14px 14px;padding:9px 12px;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:rgba(255,255,255,.03);font:400 11.5px/1 "JetBrains Mono",monospace;color:#7d8798}
