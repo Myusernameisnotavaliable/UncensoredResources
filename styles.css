@@ -475,3 +475,9 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 /* the 12ZX wordmark on a card thumbnail, on its own white tile */
 .thumb-logo{position:relative;display:grid;place-items:center;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 16px 34px -14px rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.1)}
 .thumb-logo img{display:block;width:118px;height:auto}
+
+/* ---------- xingchi guide ---------- */
+.hero-app .btn--xc{background:#142b56}
+.hero-app .btn--xc:hover{background:#1b376b;filter:none}
+.thumb-logo--sq{padding:10px}
+.thumb-logo--sq img{width:64px;height:64px;border-radius:14px}

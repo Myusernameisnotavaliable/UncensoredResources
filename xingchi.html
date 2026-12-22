@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opus in Claude Code via xingchi — UncensoredResources</title>
+<meta name="description" content="Run Claude Opus and other models through the xingchi relay with Claude Code on macOS. The exact commands, how to see what your key can reach, and the errors you will hit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Opus in Claude Code via xingchi">
+<meta property="og:description" content="A relay, a key, three exports — and a model list you should check before trusting the name.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131a'/%3E%3Crect x='29' y='8' width='13' height='48' fill='%23f3f2ed' transform='rotate(28 32 32)'/%3E%3Crect x='13' y='27' width='38' height='10' fill='%232b41ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html"><span class="mark-sq" aria-hidden="true"></span>UncensoredResources</a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Site">
+        <a class="navlink" href="index.html">Guides</a>
+        <a class="navlink navlink--hide" href="https://github.com/Myusernameisnotavaliable/uncensoredresources">GitHub</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <a class="back" href="index.html">← All guides</a>
+    <p class="eyebrow">Guide 06 · macOS</p>
+    <h1>Opus in Claude Code, through <span class="redact" style="--d:.35s">xingchi.</span></h1>
+    <p class="lede">Four commands and three environment variables. The key only ever goes into your own terminal, and it never touches a file.</p>
+    <ul class="meta">
+      <li>5 steps</li>
+      <li>~6 minutes</li>
+      <li>macOS</li>
+      <li>Third-party relay</li>
+    </ul>
+
+    <div class="hero-app">
+      <div class="hero-app-head">
+        <img class="appicon" src="assets/xingchi.svg" alt="The xingchi panel logo: a navy tile with a mint-to-blue S" width="52" height="52">
+        <div>
+          <p class="pname">xingchi</p>
+          <p class="psub">Relay · Claude Code · api.xingchiapi.com</p>
+        </div>
+        <a class="btn btn--xc" href="https://xingchiapi.com">Get a key <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+          <span class="win-title">Terminal — zsh</span>
+          <span class="win-badge">connected</span>
+        </div>
+        <div class="win-body">
+          <div class="setrow"><span class="sk">ANTHROPIC_BASE_URL</span><span class="sv">api.xingchiapi.com</span></div>
+          <div class="setrow"><span class="sk">ANTHROPIC_AUTH_TOKEN</span><span class="sv">••••••••••••</span></div>
+          <div class="setrow"><span class="sk">model</span><span class="sv"><b>claude-opus-5-5</b></span></div>
+          <div class="setrow"><span class="sk">permission-mode</span><span class="sv">default</span></div>
+          <div class="setrow"><span class="sk">applies to</span><span class="sv">this tab only</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="card card--note">
+      <p class="tag">Read this first</p>
+      <h3>xingchi is a relay, not Anthropic</h3>
+      <p>Your prompts and the files the agent reads pass through their servers. They can see all of it, they may serve a different model from the one the name suggests, and the service can vanish whenever it likes.</p>
+      <p class="small">So: work in a throwaway folder, and don’t top up more than you’re willing to lose. Two house rules for this guide — <b>your key goes into your own terminal, never into this page</b>, and <b>no bypass or auto-approve permission modes</b>. If a step here ever asks you for a key, something is wrong.</p>
+    </div>
+
+    <div class="step" id="s1"><div class="rail"><span class="n">1</span></div><div class="body">
+      <h2>Install Claude Code</h2>
+      <p>Once, not per session. Open <b>Terminal</b> (<b><span class="mod">Cmd</span> + Space</b>, type Terminal, Enter).</p>
+      <div class="blk"><pre>curl -fsSL https://claude.ai/install.sh | bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc
+claude --version</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small">A version number means it’s installed. If the command isn’t found, open a new tab and try again.</p>
+    </div></div>
+
+    <div class="step" id="s2"><div class="rail"><span class="n">2</span></div><div class="body">
+      <h2>Get a key in a Claude group</h2>
+      <p>On the xingchi site, create a key inside a <b>Claude</b> group. The group, not the key, decides which models you can reach — a key from another group will connect and then fail on every request.</p>
+      <p class="small">GPT models need a separate key in a GPT group and go through Codex instead — see <a href="12zx.html">Guide 05</a> for that pattern.</p>
+    </div></div>
+
+    <div class="step" id="s3"><div class="rail"><span class="n">3</span></div><div class="body">
+      <h2>Connect, in every new tab</h2>
+      <p>These are environment variables, so they live and die with the terminal tab. Paste the block, then paste your key when it asks — the prompt hides what you type, so the key never appears on screen or in your shell history.</p>
+      <div class="blk"><pre>export ANTHROPIC_BASE_URL="https://api.xingchiapi.com"
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+read -rs "ANTHROPIC_AUTH_TOKEN?Paste your key, then press Enter: " &amp;&amp; export ANTHROPIC_AUTH_TOKEN</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small">Nothing is written to disk — no profile edit, no config file. That’s the point: close the tab and the key is gone. The cost is that a new tab means repeating this step.</p>
+    </div></div>
+
+    <div class="step" id="s4"><div class="rail"><span class="n">4</span></div><div class="body">
+      <h2>See what your key can actually reach</h2>
+      <p>Before spending anything, ask the relay what it serves. This is the only honest source for model names.</p>
+      <div class="blk"><pre>curl -s "$ANTHROPIC_BASE_URL/v1/models" -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN"; echo</pre><button class="cp" type="button">Copy</button></div>
+      <p class="small">A list of model IDs comes back. Anything not on that list will fail with a 404, whatever the site’s marketing says.</p>
+    </div></div>
+
+    <div class="step" id="s5"><div class="rail"><span class="n">5</span></div><div class="body">
+      <h2>Start it, in a test folder</h2>
+      <div class="blk"><pre>mkdir -p ~/relay-test &amp;&amp; cd ~/relay-test
+claude --model claude-opus-5-5 --permission-mode default</pre><button class="cp" type="button">Copy</button></div>
+      <p>Swap <code>claude-opus-5-5</code> for any name from step 4. Inside the session, <code>/model NAME</code> switches model and <code>/status</code> shows the address it’s talking to — worth checking once, so you know the export took.</p>
+      <p class="small">Keep <code>--permission-mode default</code>. A relay can send back a command you didn’t ask for; the approval prompt is where you get to notice.</p>
+    </div></div>
+
+    <h2 class="sect">When it breaks</h2>
+    <table class="tbl">
+      <caption>The messages this setup produces, and what each one actually means</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td><code>command not found: claude</code></td><td>Repeat step 1, then open a new tab.</td></tr>
+        <tr><td>It asks you to log in</td><td>The exports didn’t land in this tab. Quit with <b>Ctrl+C</b> twice and repeat step 3 in the same tab.</td></tr>
+        <tr><td><code>404 Model ... not supported</code></td><td>That model isn’t in your group. Pick a name from step 4.</td></tr>
+        <tr><td><code>429 Too many pending requests</code></td><td>Press Esc, wait a few minutes, and run one window only.</td></tr>
+        <tr><td><code>403 client_not_allowed</code></td><td>xingchi only allows Claude Code for Claude models — the desktop app won’t work, whatever you configure.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sect">Good to know</h2>
+    <ul class="plain">
+      <li><b>Disconnecting is closing the tab.</b> There’s nothing to uninstall and no token to revoke locally — which also means every new tab starts clean.</li>
+      <li><b>The name is not the model.</b> Nothing on your side can prove which model answered. Judge it by output, and keep the test folder free of anything you care about.</li>
+      <li><b>Same mark as Guide 01.</b> xingchi and OmniAI both serve the same Sub2API panel, so the logo is the panel software’s rather than a distinct brand — the services themselves are separate.</li>
+      <li><b>This one is macOS only.</b> The exports work on Linux, but the install line and zsh profile don’t.</li>
+    </ul>
+
+    <div class="nextguide">
+      <span class="ng-label">Also read</span>
+      <a href="12zx.html">Guide 05 — the same relay idea for Codex, on all three systems →</a>
+    </div>
+
+    <footer>
+      <span>UncensoredResources, Guide 06. Steps checked against xingchi’s own instructions, December 2026.</span>
+      <span>Open source · MIT</span>
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
