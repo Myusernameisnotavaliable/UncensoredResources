@@ -104,6 +104,156 @@
   });
 })();
 
+/* ---------- first-visit splash ----------
+   A phone frame with the provider marks orbiting inside it and one line of copy;
+   the spin slows to a stop and leaves you on the page. Shown once per browser,
+   like the terms notice — bump SPLASH_VERSION to ask everyone again. Built here,
+   so with no script the page is simply the page, and it runs before the notice
+   (which waits for ur-splash-done). */
+(function () {
+  'use strict';
+
+  var VERSION = '1';
+  var KEY = 'ur-splash-seen';
+  var HOLD = 3800;                /* about the length of the reference clip */
+  var TURNS = 3;
+  /* the colour marks, straight from the repo: vector, brand colours, no relays */
+  var MARKS = [
+    ['assets/vendors/openai.svg', 'OpenAI'],
+    ['assets/vendors/anthropic.svg', 'Anthropic'],
+    ['assets/vendors/deepseek-color.svg', 'DeepSeek'],
+    ['assets/vendors/google.svg', 'Google'],
+    ['assets/vendors/qwen-color.svg', 'Qwen'],
+    ['assets/vendors/zai.svg', 'Z.ai'],
+    ['assets/vendors/kimi.svg', 'Kimi'],
+    ['assets/vendors/grok.svg', 'xAI']
+  ];
+
+  /* the home page only, and never when the URL already points at a section */
+  if (!/\/$|\/index\.html?$/i.test(location.pathname) || location.hash) { return; }
+  try { if (localStorage.getItem(KEY) === VERSION) { return; } } catch (e) {}
+  if (document.querySelector('.splash')) { return; }
+  /* with reduced motion the page is simply the page */
+  if (!window.requestAnimationFrame) { return; }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+
+  var lastFocus = document.activeElement;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'splash';
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-modal', 'true');
+  wrap.setAttribute('aria-label', 'UncensoredResources — the best free AI tools');
+
+  var phone = document.createElement('div');
+  phone.className = 'phone';
+
+  var screen = document.createElement('div');
+  screen.className = 'phone-screen';
+
+  var ring = document.createElement('div');
+  ring.className = 'ring';
+  ring.setAttribute('aria-hidden', 'true');
+
+  var orbs = MARKS.map(function (m) {
+    var o = document.createElement('span');
+    o.className = 'orb';
+    var img = document.createElement('img');
+    img.src = m[0];
+    img.alt = '';
+    img.width = 23;
+    img.height = 23;
+    img.decoding = 'async';
+    o.appendChild(img);
+    ring.appendChild(o);
+    return o;
+  });
+
+  var title = document.createElement('p');
+  title.className = 'splash-title';
+  title.appendChild(document.createTextNode('The best free '));
+  var accent = document.createElement('span');
+  accent.textContent = 'AI tools';
+  title.appendChild(accent);
+
+  var notch = document.createElement('span');
+  notch.className = 'phone-notch';
+
+  var skip = document.createElement('button');
+  skip.type = 'button';
+  skip.className = 'splash-skip';
+  skip.textContent = 'Skip';
+
+  screen.appendChild(ring);
+  screen.appendChild(title);
+  phone.appendChild(screen);
+  phone.appendChild(notch);
+  wrap.appendChild(phone);
+  wrap.appendChild(skip);
+  document.body.appendChild(wrap);
+  document.body.classList.add('splash-open');
+
+  /* where each mark sits on the ring — measured, so a resize keeps it even */
+  function place() {
+    var size = orbs[0].offsetWidth || 40;
+    var w = ring.clientWidth, h = ring.clientHeight;
+    var radius = Math.max(0, Math.min(w, h) / 2 - size / 2);
+    orbs.forEach(function (o, i) {
+      var a = (i / orbs.length) * Math.PI * 2 - Math.PI / 2;
+      o.style.left = Math.round(w / 2 + Math.cos(a) * radius - size / 2) + 'px';
+      o.style.top = Math.round(h / 2 + Math.sin(a) * radius - size / 2) + 'px';
+    });
+  }
+
+  var raf = 0, t0 = 0, elapsed = 0, done = false;
+
+  function spin(now) {
+    if (done) { return; }
+    if (!t0) { t0 = now - elapsed; }
+    elapsed = now - t0;
+    var t = Math.min(1, elapsed / HOLD);
+    /* quick off the mark, easing to a dead stop — the clip ends on a still frame */
+    var deg = 360 * TURNS * (1 - Math.pow(1 - t, 2));
+    ring.style.transform = 'rotate(' + deg + 'deg)';
+    orbs.forEach(function (o) { o.style.transform = 'rotate(' + (-deg) + 'deg)'; });
+    if (t >= 1) { finish(); return; }
+    raf = window.requestAnimationFrame(spin);
+  }
+
+  function finish() {
+    if (done) { return; }
+    done = true;
+    window.cancelAnimationFrame(raf);
+    document.removeEventListener('keydown', onKey);
+    window.removeEventListener('resize', place);
+    try { localStorage.setItem(KEY, VERSION); } catch (e) {}
+    wrap.classList.add('is-out');
+    document.body.classList.remove('splash-open');
+    window.setTimeout(function () {
+      if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); }
+    }, 340);
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) { lastFocus.focus(); }
+    document.dispatchEvent(new Event('ur-splash-done'));
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); finish(); return; }
+    if (e.key === 'Tab') { e.preventDefault(); skip.focus(); }
+  }
+
+  skip.addEventListener('click', finish);
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('resize', place);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { window.cancelAnimationFrame(raf); raf = 0; }
+    else if (!done && !raf) { t0 = 0; raf = window.requestAnimationFrame(spin); }
+  });
+
+  place();
+  skip.focus();
+  raf = window.requestAnimationFrame(spin);
+})();
+
 /* ---------- TOS notice on first visit ----------
    Shown once per browser. "Read the full terms" pulls the real text from
    terms.html into the same card instead of navigating, so nobody has to
@@ -122,6 +272,15 @@
   try { quiet = sessionStorage.getItem(SESSION); } catch (e) {}
   if (accepted === TERMS_VERSION || quiet === TERMS_VERSION) { return; }
   if (document.querySelector('.tos')) { return; }
+
+  /* the splash plays first on the home page; the notice waits for it to finish */
+  if (document.body.classList.contains('splash-open')) {
+    document.addEventListener('ur-splash-done', boot, { once: true });
+    return;
+  }
+  boot();
+
+  function boot() {
 
   var lastFocus = document.activeElement;
 
@@ -269,6 +428,7 @@
   });
 
   window.setTimeout(function () { agree.focus(); }, 60);
+  }
 })();
 
 
@@ -334,137 +494,4 @@
   document.querySelectorAll('a[href]').forEach(function (a) {
     if (isLocked(a)) { a.setAttribute('aria-disabled', 'true'); }
   });
-})();
-
-
-/* ---------- home intro ----------
-   Reference: Open UI 096, Apple's HomeView showcase — one tile fills the frame
-   and scrolling scrubs it down into a grid while the rest arrive around it.
-   Original here: the tile is the site's own mark and the grid is the provider
-   marks the guides cover. The finished grid is the resting state, so no script,
-   reduced motion, a skip or a landing with a hash all leave a readable page.
-
-   One number drives it, p (0 at the top of the section, 1 at the end of it),
-   taken straight from the scroll position. Nothing runs on a timer, so scrolling
-   back up plays it in reverse and stopping is just not scrolling. */
-(function () {
-  'use strict';
-
-  var sec = document.getElementById('intro');
-  if (!sec) { return; }
-
-  var stage = sec.querySelector('.intro-stage');
-  var deck = sec.querySelector('.intro-deck');
-  var tiles = [].slice.call(deck.querySelectorAll('.itile'));
-  var lead = deck.querySelector('.itile--lead');
-  var hint = sec.querySelector('.intro-hint');
-  var skip = sec.querySelector('.intro-skip');
-  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-
-  var geo = null, raf = 0, on = false;
-
-  function still() { return !!(mq && mq.matches); }
-  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function ease(t) { return 1 - Math.pow(1 - t, 3); }   /* decelerate: quick out, soft stop */
-
-  /* where each tile sits in the grid, and how big the lead has to be to stand
-     in for the whole frame at p = 0 */
-  function measure() {
-    /* the sticky stage has to sit under the header, not behind it */
-    var head = document.querySelector('.top');
-    sec.style.setProperty('--head', (head ? head.offsetHeight : 0) + 'px');
-    var size = lead.offsetWidth || 1;
-    var target = Math.min(window.innerWidth * 0.84, window.innerHeight * 0.74);
-    var cx = deck.clientWidth / 2, cy = deck.clientHeight / 2;
-    geo = { s0: target / size, rest: [] };
-    tiles.forEach(function (t, i) {
-      if (t === lead) { return; }
-      geo.rest.push({
-        el: t,
-        dx: (cx - (t.offsetLeft + t.offsetWidth / 2)) * 0.34,
-        dy: (cy - (t.offsetTop + t.offsetHeight / 2)) * 0.34,
-        at: 0.4 + i * 0.018            /* a small sweep rather than all at once */
-      });
-    });
-  }
-
-  function draw(p) {
-    if (lead) {
-      var a = ease(clamp01(p / 0.68));
-      lead.style.transform = a >= 1 ? '' : 'scale(' + (geo.s0 + (1 - geo.s0) * a) + ')';
-    }
-    geo.rest.forEach(function (t) {
-      var a = ease(clamp01((p - t.at) / 0.42));
-      if (a >= 1) { t.el.style.opacity = ''; t.el.style.transform = ''; return; }
-      t.el.style.opacity = a;
-      t.el.style.transform = 'translate(' + (t.dx * (1 - a)) + 'px,' + (t.dy * (1 - a)) + 'px) scale(' + (0.8 + 0.2 * a) + ')';
-    });
-    if (hint) { hint.style.opacity = 1 - clamp01(p / 0.12); }
-  }
-
-  function update() {
-    if (!on || !geo) { return; }
-    var r = sec.getBoundingClientRect();
-    var room = sec.offsetHeight - stage.offsetHeight;      /* the scroll spent pinned */
-    draw(clamp01(room > 0 ? -r.top / room : 1));
-  }
-
-  function onScroll() {
-    if (raf) { return; }
-    raf = window.requestAnimationFrame(function () { raf = 0; update(); });
-  }
-
-  function onResize() {
-    if (!on) { return; }
-    measure();
-    update();
-  }
-
-  /* jump past the intro altogether — also what Escape does while it's on screen */
-  function leave() {
-    var y = sec.getBoundingClientRect().top + window.pageYOffset + sec.offsetHeight;
-    if (!still() && window.scrollTo) {
-      try { window.scrollTo({ top: y, behavior: 'smooth' }); return; } catch (e) {}
-    }
-    window.scrollTo(0, y);
-  }
-
-  function start() {
-    if (on || still()) { return; }
-    on = true;
-    sec.classList.add('intro--live');
-    measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-    update();
-  }
-
-  function stop() {
-    on = false;
-    sec.classList.remove('intro--live');
-    window.removeEventListener('scroll', onScroll);
-    window.removeEventListener('resize', onResize);
-    tiles.forEach(function (t) { t.style.transform = ''; t.style.opacity = ''; });
-    if (lead) { lead.style.transform = ''; }
-    if (hint) { hint.style.opacity = ''; }
-    geo = null;
-  }
-
-  if (skip) { skip.addEventListener('click', leave); }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || !on) { return; }
-    if (document.body.classList.contains('tos-open')) { return; }
-    var r = sec.getBoundingClientRect();
-    if (r.top <= 0 && r.bottom >= window.innerHeight) { leave(); }
-  });
-
-  if (mq && mq.addEventListener) {
-    mq.addEventListener('change', function () { if (still()) { stop(); } else { start(); } });
-  }
-  /* back/forward cache: the page returns as it was, so measure again */
-  window.addEventListener('pageshow', function () { if (on) { measure(); update(); } });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { update(); } });
-
-  start();
 })();

@@ -55,12 +55,14 @@ theme.js            applies the saved theme before first paint
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`). A tiny inline script in `<head>` applies the saved theme before first paint, so there is no white flash, and the page keeps following the system until you choose.
 - **TOS notice** — a liquid-glass card over the page on first visit, remembered in `localStorage` under `ur-terms-ok` (bump `TERMS_VERSION` in `app.js` to ask again). "Read the full terms" fetches `terms.html` and expands the text inside the same card — nobody has to accept to read. Built by script, so a visitor with JavaScript off is not blocked, and the terms page itself never shows it.
 - **Site mark** — a redaction block crossed by a slash, used in the header and as the favicon. `assets/logo.svg` is the editable source.
-- **Home intro** — the mark fills the frame at the top of the home page, and scrolling
-  scrubs it down into a grid of the provider marks the guides cover, then the copy comes
-  up from below. Reference: Apple's HomeView showcase (Open UI 096). One number, the
-  scroll position, drives it; nothing runs on a timer. The finished grid is the resting
-  state, so no script, reduced motion (`prefers-reduced-motion`), a **Skip the intro**
-  button or Escape (while it's on screen) all land on a readable page.
+- **First-visit splash** on the home page — a phone frame with the provider marks
+  orbiting inside it and one line of copy ("The best free AI tools"); the spin slows to
+  a stop and leaves you on the page. Reference: Open UI 096, Apple's HomeView showcase.
+  Shown once per browser, like the terms notice: remembered in `localStorage` under
+  `ur-splash-seen` (bump `SPLASH_VERSION` in `app.js` to ask again), and skipped on
+  reduced motion, with a hash in the URL, or with JavaScript off. Built by script, so
+  with no script the page is just the page. The marks are the colour SVGs from
+  `assets/vendors/`, drawn from the repo, not fetched.
 - **Guide 02's herd card**: FreeMilk's official herd artwork (a Holstein, bison, Angus and Jersey) on a soft white cloud wash, inside the normal site design.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.
 
