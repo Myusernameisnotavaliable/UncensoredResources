@@ -11,7 +11,7 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 | 03 | `runcomputer.html` | **Runcomputer** — 75 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
 | 04 | `openbot.html` | **OpenBot** — a team of named AI agents on your computer, driving the plans you already pay for. Free for personal use. |
 | 05 | `12zx.html` | **GPT 6.3 Astra via 12ZX** — a third-party relay for Codex, with the exact setup block per system and the caveats that come with it. |
-| 06 | `xingchi.html` | **Opus in Claude Code via xingchi** — macOS, key kept in the terminal only, with the model-list check and the error table. |
+| 06 | `xingchi.html` | **Opus 5.5 in Claude Code via xingchi** — macOS, key kept in the terminal only, with the model-list check and the error table. |
 
 ## Structure
 
@@ -24,6 +24,7 @@ runcomputer.html    guide 03
 openbot.html        guide 04
 12zx.html           guide 05
 xingchi.html        guide 06
+terms.html          terms and disclaimer, linked from every footer
 styles.css          all styling, shared by every page
 app.js              shared behaviour, loaded by every page
 _headers            security headers, applied by Cloudflare Pages
@@ -52,6 +53,7 @@ theme.js            applies the saved theme before first paint
 - **Copy buttons** on every command.
 - **Redaction bars** on the headlines, lifted on load.
 - **Light and dark theme**, following the system by default with a manual toggle (choice kept in `localStorage`). A tiny inline script in `<head>` applies the saved theme before first paint, so there is no white flash, and the page keeps following the system until you choose.
+- **Terms notice** — shown once to a first-time visitor, remembered in `localStorage` under `ur-terms-ok` (bump `TERMS_VERSION` in `app.js` to ask again). Built by script, so a visitor with JavaScript off is not blocked from reading.
 - **Site mark** — a redaction block crossed by a slash, used in the header and as the favicon. `assets/logo.svg` is the editable source.
 - **Guide 02's herd card**: FreeMilk's official herd artwork (a Holstein, bison, Angus and Jersey) on a soft white cloud wash, inside the normal site design.
 - **Model list** on Guide 02: the five models in FreeMilk's picker, each beside its maker's mark. Logos come from the open-source LobeHub icon set and are applied as CSS masks, so they take the current text colour and follow the theme.

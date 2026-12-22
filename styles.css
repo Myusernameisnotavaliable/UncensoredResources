@@ -481,3 +481,29 @@ p a:hover,li a:hover{text-decoration-thickness:2px}
 .hero-app .btn--xc:hover{background:#1b376b;filter:none}
 .thumb-logo--sq{padding:10px}
 .thumb-logo--sq img{width:64px;height:64px;border-radius:14px}
+
+/* ---------- first-visit terms notice ---------- */
+body.tos-open{overflow:hidden}
+.tos{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;
+  background:color-mix(in srgb,var(--bg) 72%,#000 28%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  animation:tos-in .22s ease both}
+@keyframes tos-in{from{opacity:0}}
+.tos.is-out{animation:tos-out .18s ease both}
+@keyframes tos-out{to{opacity:0}}
+.tos-card{width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow-y:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 26px 22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);
+  animation:tos-card .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tos-card{from{opacity:0;transform:translateY(10px) scale(.985)}}
+.tos-title{margin:0 0 10px;font-size:23px;line-height:1.15;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.tos-text{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.tos-note{margin:0 0 20px;font-size:13.5px;line-height:1.5;color:var(--ink2);opacity:.85}
+.tos-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.tos-agree{font:600 15px/1 inherit;padding:13px 22px;border:1px solid var(--ink);border-radius:11px;
+  background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s,opacity .15s}
+.tos-agree:hover{transform:translateY(-1px)}
+.tos-agree:active{transform:translateY(0)}
+.tos-link{font-size:14.5px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.tos-link:hover{color:var(--ink)}
+@media(max-width:560px){.tos-card{padding:22px 20px 18px;border-radius:16px}.tos-title{font-size:20px}.tos-actions{gap:10px 16px}.tos-agree{width:100%}}
