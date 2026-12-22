@@ -9,22 +9,22 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0b0e14; --ink:#eaeef7; --ink2:#98a2b6; --line:#232b3a; --card:#111621;
-    --acc:#8b9cff; --acc-ink:#0b0e14; --acc-soft:#1a2135;
-    --code:#070a10; --code-ink:#e7ebf4; --code-line:#1e2532;
+    --bg:#000000; --ink:#eaeef7; --ink2:#98a2b6; --line:#1e2431; --card:#0a0b0e;
+    --acc:#8b9cff; --acc-ink:#000000; --acc-soft:#151a29;
+    --code:#06070a; --code-ink:#e7ebf4; --code-line:#1b1f2a;
     --user:#9db0ff; --key:#7fe0b4;
-    --mark:#eaeef7; --dot:rgba(234,238,247,.11);
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 26px 50px -32px rgba(0,0,0,.95);
+    --mark:#eaeef7; --dot:rgba(234,238,247,.1);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 26px 50px -32px rgba(0,0,0,1);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b0e14; --ink:#eaeef7; --ink2:#98a2b6; --line:#232b3a; --card:#111621;
-  --acc:#8b9cff; --acc-ink:#0b0e14; --acc-soft:#1a2135;
-  --code:#070a10; --code-ink:#e7ebf4; --code-line:#1e2532;
+  --bg:#000000; --ink:#eaeef7; --ink2:#98a2b6; --line:#1e2431; --card:#0a0b0e;
+  --acc:#8b9cff; --acc-ink:#000000; --acc-soft:#151a29;
+  --code:#06070a; --code-ink:#e7ebf4; --code-line:#1b1f2a;
   --user:#9db0ff; --key:#7fe0b4;
-  --mark:#eaeef7; --dot:rgba(234,238,247,.11);
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 26px 50px -32px rgba(0,0,0,.95);
+  --mark:#eaeef7; --dot:rgba(234,238,247,.1);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 26px 50px -32px rgba(0,0,0,1);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -577,7 +577,7 @@ body.tos-open{overflow:hidden}
 .gcard.is-locked .gthumb::after{content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(135deg,rgba(0,0,0,.16) 0 8px,transparent 8px 16px)}
 .glock{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;
-  width:30px;height:30px;border-radius:9px;background:rgba(11,14,20,.72);color:#eef0f6;
+  width:30px;height:30px;border-radius:9px;background:rgba(0,0,0,.72);color:#eef0f6;
   border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .glock svg{width:15px;height:15px;display:block}
 .gcard.is-locked .gtitle{color:var(--ink2)}
