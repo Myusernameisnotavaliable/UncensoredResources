@@ -279,7 +279,7 @@
 (function () {
   'use strict';
 
-  var LOCKED = /$^/;   /* no guide is locked right now */
+  var LOCKED = /(^|\/)xingchi\.html($|[?#])/;
   var toast = null, timer = null;
 
   function say(msg) {
