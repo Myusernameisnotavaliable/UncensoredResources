@@ -279,7 +279,7 @@
 (function () {
   'use strict';
 
-  var LOCKED = /(^|\/)gpt-in-codex\.html($|[?#])/;
+  var LOCKED = /$^/;   /* no guide is locked right now */
   var toast = null, timer = null;
 
   function say(msg) {

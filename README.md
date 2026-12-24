@@ -6,7 +6,7 @@ Short, honest guides to free tools that are worth your time. Static HTML, CSS an
 
 | Guide | Page | What it covers |
 | --- | --- | --- |
-| 01 | `gpt-in-codex.html` | **LOCKED** — OmniAI is unreliable, so the guide body is hidden behind a paused notice. See "Locking a guide" below. |
+| 01 | `gpt-in-codex.html` | **GPT 6.3 Astra via OmniAI** — the Codex CLI pointed at a relay in its own `CODEX_HOME`, so an existing setup is never touched. Mac, Windows, Linux. |
 | 02 | `free-milk.html` | **FreeMilk** — the free coding agent: what it's for, how the daily allowance works, where to download it. Uses the app's real herd artwork in a soft cloud card. |
 | 03 | `runcomputer.html` | **Runcomputer** — 75 models behind one OpenAI-compatible key: sign up, call the API, what's free, what's cheap. |
 | 04 | `openbot.html` | **OpenBot** — a team of named AI agents on your computer, driving the plans you already pay for. Free for personal use. |
@@ -127,13 +127,13 @@ That reads `wrangler.toml` (project `uncensoredresources`, output `.`), so no fl
 
 ## Locking a guide
 
-Guide 01 ships locked: `gpt-in-codex.html` has a paused notice in front of the real
-content, which sits inside `<div id="guide-content" hidden>`.
+No guide is locked at the moment. To lock one, follow the pattern below.
 
 To lock another guide, copy that pattern: `hidden` on the wrapper, a notice section
 before it, `is-locked` on `<body>`, and a `<meta name="robots" content="noindex">`
 while it is down. On the home card, add `is-locked` to the `.gcard` and a `.glock`
-badge inside the thumbnail.
+badge inside the thumbnail — and add the page to the `LOCKED` regex near the bottom of
+`app.js`, which is what makes a click shake the card instead of navigating.
 
 To unlock, do the reverse: drop `hidden` from the wrapper, delete the notice section,
 remove `is-locked` from `<body>`, and restore the card. Nothing is ever deleted, so
