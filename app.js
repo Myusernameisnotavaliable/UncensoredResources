@@ -22,11 +22,47 @@
     try { stored = localStorage.getItem('ur-theme'); } catch (e) {}
     applyTheme(stored);
 
+    /* Changing theme is a circular reveal that opens out of the button. Where the
+       View Transitions API is missing (or motion is reduced) it's a plain swap —
+       or, with motion allowed, a short colour cross-fade. */
+    var slower = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var still = function () { return !!(slower && slower.matches); };
+    var remember = function (t) { try { localStorage.setItem('ur-theme', t); } catch (e) {} };
+
+    function crossFade() {
+      root.classList.add('theme-fade');
+      window.setTimeout(function () { root.classList.remove('theme-fade'); }, 460);
+    }
+
+    function switchTheme(next) {
+      if (still()) { applyTheme(next); remember(next); return; }
+
+      if (typeof document.startViewTransition !== 'function') {
+        crossFade();
+        applyTheme(next);
+        remember(next);
+        return;
+      }
+
+      var r = tbtn.getBoundingClientRect();
+      var x = r.left + r.width / 2;
+      var y = r.top + r.height / 2;
+      /* far enough to cover the corner furthest from the button */
+      var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+      var vt = document.startViewTransition(function () { applyTheme(next); remember(next); });
+      vt.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+    }
+
     tbtn.addEventListener('click', function () {
       var now = root.getAttribute('data-theme');
       var next = now === 'dark' ? 'light' : now === 'light' ? 'dark' : (sysDark() ? 'light' : 'dark');
-      applyTheme(next);
-      try { localStorage.setItem('ur-theme', next); } catch (e) {}
+      switchTheme(next);
     });
 
     /* with no explicit choice, keep following the system while the page is open */
